@@ -1529,7 +1529,7 @@
 
 <style id="tg-export-status-cards-v4">#page-exportStats .export-status-card{--export-tone:#73b7ff;--export-tone-rgb:115, 183, 255;border-top-color:rgba(var(--export-tone-rgb), .52)!important;background:linear-gradient(180deg, rgba(var(--export-tone-rgb), .075) 0, rgba(var(--export-tone-rgb), .018) 58px, transparent 112px), linear-gradient(180deg, #121e2e, #0b1421)!important;min-width:0!important;position:relative!important;box-shadow:0 12px 24px #0000002e,inset 0 1px #ffffff0e!important}#page-exportStats .export-status-card:before{content:"";z-index:2;background:linear-gradient(90deg, transparent, var(--export-tone) 18%, var(--export-tone) 82%, transparent);height:2px;box-shadow:0 0 12px rgba(var(--export-tone-rgb), .38);pointer-events:none;border-radius:0 0 999px 999px;position:absolute;top:0;left:12px;right:12px}#page-exportStats .tone-base{--export-tone:#9d8cff;--export-tone-rgb:157,140,255}#page-exportStats .tone-accelerating{--export-tone:#36d7b7;--export-tone-rgb:54,215,183}#page-exportStats .tone-weak{--export-tone:#ff6681;--export-tone-rgb:255,102,129}#page-exportStats .tone-slowing{--export-tone:#f7bd45;--export-tone-rgb:247,189,69}#page-exportStats .tone-recovering{--export-tone:#61adff;--export-tone-rgb:97,173,255}#page-exportStats .export-status-title{color:#eef5fc!important;min-width:0!important;text-shadow:none!important}#page-exportStats .export-status-title>span{text-overflow:ellipsis!important;white-space:nowrap!important;min-width:0!important;overflow:hidden!important}#page-exportStats .export-status-title>em{border-color:rgba(var(--export-tone-rgb), .28)!important;background:rgba(var(--export-tone-rgb), .12)!important;color:var(--export-tone)!important;flex:none!important;box-shadow:inset 0 1px #ffffff0e!important}#page-exportStats .export-status-chip-list{min-width:0!important;overflow-x:hidden!important}#page-exportStats .export-status-chip{box-sizing:border-box!important;background:linear-gradient(#182537f5,#101a29f5)!important;border-color:#7e9dc12e!important;align-items:center!important;min-width:0!important;max-width:100%!important;height:auto!important;min-height:44px!important;overflow:hidden!important}#page-exportStats .export-status-chip:hover,#page-exportStats .export-status-chip:focus-visible{border-color:rgba(var(--export-tone-rgb), .5)!important;background:linear-gradient(180deg, rgba(var(--export-tone-rgb), .12), #101a29f5)!important}#page-exportStats .export-status-chip.active{border-color:rgba(var(--export-tone-rgb), .68)!important;box-shadow:0 0 0 2px rgba(var(--export-tone-rgb), .1), inset 0 1px 0 #ffffff0e!important}#page-exportStats .export-status-item{flex:1 1 0!important;min-width:0!important;max-width:100%!important;overflow:hidden!important}#page-exportStats .export-status-item>strong,#page-exportStats .export-status-company{box-sizing:border-box!important;text-overflow:ellipsis!important;white-space:nowrap!important;width:100%!important;min-width:0!important;max-width:100%!important;display:block!important;overflow:hidden!important}#page-exportStats .export-status-item>strong{color:#f4f8fc!important;font-size:12px!important;line-height:1.2!important}#page-exportStats .export-status-company{color:#91a4ba!important;font-size:9px!important;line-height:1.2!important}#page-exportStats .export-status-numbers{flex:none!important;min-width:0!important;max-width:42%!important;overflow:hidden!important}#page-exportStats .export-status-numbers>b,#page-exportStats .export-status-numbers>small{text-overflow:ellipsis!important;white-space:nowrap!important;max-width:100%!important;display:block!important;overflow:hidden!important}</style>
 
-<script>window.TG_EXACT_BUILD_VERSION="2026-12-10.2";</script>
+<script>window.TG_EXACT_BUILD_VERSION="2026-12-14.1";</script>
   <script type="module" crossorigin src="/tg-index-webapp/assets/exact-DSytui7y.js"></script>
 </head>
 
@@ -1659,6 +1659,8 @@
       <section class="chart-card chart-card-clickable" onclick="openZoomChart('laborProductivity')"><div class="chart-header"><div><h2>미국 노동생산성</h2><p>노동생산성 YoY(%) / 노동생산성 지수 · 탭하면 확대</p></div></div><canvas id="laborProductivityChart"></canvas></section>
       <section class="chart-card chart-card-clickable" onclick="openZoomChart('employmentSurvey')"><div class="chart-header"><div><h2>미국 비농업 고용건수: 가계조사 vs 기업조사</h2><p>좌측축: 가계조사(억명) / 우측축: 기업조사(억명) · 탭하면 확대</p></div></div><canvas id="employmentSurveyChart"></canvas></section>
 <section class="chart-card chart-card-clickable" id="unemploymentCard" onclick="openZoomChart('unemployment')"><div class="chart-header"><div><h2>미국 실업률</h2><p id="unemploymentSummary">U-3 · 계절조정 · 월간(%) · BLS / FRED</p></div></div><div id="unemploymentStatus" role="status">자료 확인 중</div><button id="unemploymentRetry" class="range-btn" type="button" hidden onclick="event.stopPropagation();loadUnemploymentData_()">다시 불러오기</button><canvas id="unemploymentChart"></canvas></section>
+<section class="chart-card chart-card-clickable" id="aiTokenPriceCard" onclick="openZoomChart('aiTokenPrice')"><div class="chart-header"><div><h2>AI 토큰 가격 지수</h2><p>주요 모델 API 공시가격 · <span id="aiComputeBase"></span> · <a href="https://modelpricewatch.com/price-index/" target="_blank" rel="noopener" onclick="event.stopPropagation()">ModelPriceWatch (CC BY 4.0)</a></p></div></div><div id="aiComputeStatus" role="status">자료 확인 중</div><button id="aiComputeRetry" class="range-btn" type="button" hidden onclick="event.stopPropagation();loadAiComputeData_()">다시 불러오기</button><canvas id="aiTokenPriceChart"></canvas></section>
+<section class="chart-card chart-card-clickable" id="aiGpuRentalCard" onclick="openZoomChart('aiGpuRental')"><div class="chart-header"><div><h2>AI GPU 임대료</h2><p>온디맨드 중앙값 · USD/GPU시간 · <a href="https://tensorcore.si/gpu-price-index/" target="_blank" rel="noopener" onclick="event.stopPropagation()">TensorCore.si GPU Price Index</a></p></div></div><canvas id="aiGpuRentalChart"></canvas></section>
     </main>
 
     <main id="page-economic" class="page">
@@ -3017,7 +3019,7 @@
     const domHtmlCache_ = typeof WeakMap !== 'undefined' ? new WeakMap() : null;
     const chartRenderKeys_ = {};
     const EXPECTED_DASHBOARD_SCHEMA_VERSION = '2026-07-20.1';
-    const LOADED_APP_BUILD_VERSION = "2026-12-10.2";
+    const LOADED_APP_BUILD_VERSION = "2026-12-14.1";
     const APP_DEPLOYMENT_URL = window.location.href;
     const APP_UPDATE_CHECK_INTERVAL_MS = 60 * 1000;
     let latestAppBuildVersion_ = LOADED_APP_BUILD_VERSION;
@@ -9097,6 +9099,8 @@
       renderEmploymentSurveyChart(filterByRange(fullEmploymentSurveyData, macroRange));
       renderUnemploymentChart(filterByRange(fullUnemploymentData, macroRange));
       initUnemploymentLoader_();
+      renderAiComputeCharts_();
+      initAiComputeLoader_();
       refreshChartUpdateDates();
 
     }
@@ -9525,6 +9529,130 @@
         if (entries.some(entry => entry.isIntersecting)) loadUnemploymentData_();
       }, { rootMargin: '250px' });
       unemploymentObserver_.observe(card);
+    }
+
+    let aiComputeRows_ = [];
+    let aiComputeObserver_;
+    let aiComputeLoading_ = false;
+    const aiComputeCharts_ = {};
+    const aiComputeLatest_ = {};
+
+    function buildAiComputeRows_(token, gpu) {
+      function collect(rows, dateKey, fields) {
+        if (!Array.isArray(rows)) throw new Error('Missing history');
+        const result = new Map();
+        for (const row of rows) {
+          const day = row[dateKey];
+          const stamp = Date.parse(day + 'T00:00:00Z');
+          if (!Number.isFinite(stamp) || new Date(stamp).toISOString().slice(0,10) !== day || result.has(day)) throw new Error('Invalid history date');
+          const values = fields.map(key => Number.isFinite(row[key]) && row[key] > 0 ? row[key] : null);
+          if (values.some(value => value !== null)) result.set(day, values);
+        }
+        return result;
+      }
+      const tokens = collect(token.series, 'date', ['value']);
+      const rentals = collect(gpu, 'd', ['h100', 'h200', 'b200']);
+      const days = [...new Set([...tokens.keys(), ...rentals.keys()])].sort();
+      const base = days.find(day => tokens.has(day) && rentals.get(day)?.every(value => value !== null));
+      if (!base) throw new Error('No common date');
+      const divisor = tokens.get(base)[0];
+      const start = Date.parse(base + 'T00:00:00Z');
+      const end = Date.parse(days.at(-1) + 'T00:00:00Z');
+      if (end - start > 3660 * 86400000) throw new Error('Unexpected history length');
+      const rows = [];
+      for (let time = start; time <= end; time += 86400000) {
+        const date = new Date(time).toISOString().slice(0,10);
+        const tokenPrice = tokens.get(date)?.[0] ?? null;
+        const [h100, h200, b200] = rentals.get(date) || [null,null,null];
+        rows.push({date, tokenPrice, token: tokenPrice === null ? null : tokenPrice / divisor * 100, h100, h200, b200});
+      }
+      return rows;
+    }
+
+    function getAiComputeDatasets_(rows, kind) {
+      const items = kind === 'token' ? [['token','토큰 가격 지수','#f5ac49']] : [
+        ['h100','H100','#60a5fa'], ['h200','H200','#d68af4'], ['b200','B200','#f98268']
+      ];
+      return items.map(([key,label,color]) => ({label, data:rows.map(row => row[key]), borderColor:color, backgroundColor:color, borderWidth:2, pointRadius:0, tension:0, spanGaps:false}));
+    }
+
+    function getAiComputeOptions_(kind, zoom, rows) {
+      const unit = kind === 'token' ? '지수' : 'USD/GPU시간';
+      const extra = {yTickCallback: value => kind === 'token' ? Number(value).toFixed(0) : '$' + Number(value).toFixed(2)};
+      const options = (zoom ? getZoomSingleAxisOptions : getSingleAxisOptions)(extra);
+      options.scales.y.title = {display:true, text:unit, color:'#9ca3af'};
+      options.scales.x.ticks.maxTicksLimit = window.innerWidth < 620 ? 3 : 7;
+      if (kind === 'token') {
+        const callbacks = options.plugins.tooltip.callbacks ||= {};
+        callbacks.afterLabel = context => {
+          const raw = rows.find(row => row.date === context.label)?.tokenPrice;
+          return Number.isFinite(raw) ? '$' + raw.toFixed(2) + ' / 100만 토큰' : '';
+        };
+      }
+      return options;
+    }
+
+    function renderAiComputeCharts_() {
+      if (!aiComputeRows_.length) return;
+      for (const kind of ['token','gpu']) {
+        const id = kind === 'token' ? 'aiTokenPriceChart' : 'aiGpuRentalChart';
+        const ctx = getChartContext_(id);
+        if (!ctx) continue;
+        const rows = chartRows_(filterByRange(aiComputeRows_, macroRange));
+        if (!rows.length || shouldSkipChartRender_(aiComputeCharts_[kind], id, rows)) continue;
+        if (aiComputeCharts_[kind]) aiComputeCharts_[kind].destroy();
+        rememberChartRender_(id, rows);
+        aiComputeCharts_[kind] = new Chart(ctx, {type:'line', data:{labels:rows.map(row => row.date), datasets:getAiComputeDatasets_(rows, kind)}, options:getAiComputeOptions_(kind, false, rows)});
+        setChartUpdateDate_(id, aiComputeLatest_[kind]);
+      }
+    }
+
+    async function loadAiComputeData_() {
+      if (aiComputeLoading_ || aiComputeRows_.length || currentPage !== 'macro') return;
+      aiComputeLoading_ = true;
+      const status = document.getElementById('aiComputeStatus');
+      const retry = document.getElementById('aiComputeRetry');
+      status.textContent = '자료 확인 중';
+      retry.hidden = true;
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 12000);
+      try {
+        const [token,gpu] = await Promise.all([
+          'https://modelpricewatch.com/api/v1/price-index.json',
+          'https://raw.githubusercontent.com/scienceinquiry12-max/tensorcore-gpu-prices/main/data/history.json'
+        ].map(async url => {
+          const response = await fetch(url, {signal:controller.signal});
+          if (!response.ok) throw new Error('AI cost data HTTP ' + response.status);
+          return response.json();
+        }));
+        const rows = buildAiComputeRows_(token,gpu);
+        aiComputeLatest_.token = rows.findLast(row => row.token !== null).date;
+        aiComputeLatest_.gpu = rows.findLast(row => row.h100 !== null && row.h200 !== null && row.b200 !== null).date;
+        document.getElementById('aiComputeBase').textContent = rows[0].date + ' = 100';
+        aiComputeRows_ = rows;
+        status.hidden = true;
+        aiComputeObserver_?.disconnect();
+        if (currentPage === 'macro') renderAiComputeCharts_();
+      } catch (error) {
+        status.textContent = 'AI 비용 자료를 불러오지 못했습니다.';
+        status.hidden = false;
+        retry.hidden = false;
+      } finally {
+        controller.abort();
+        clearTimeout(timer);
+        aiComputeLoading_ = false;
+      }
+    }
+
+    function initAiComputeLoader_() {
+      if (aiComputeObserver_ || aiComputeRows_.length) return;
+      const card = document.getElementById('aiTokenPriceCard');
+      if (!card) return;
+      if (!('IntersectionObserver' in window)) { loadAiComputeData_(); return; }
+      aiComputeObserver_ = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) loadAiComputeData_();
+      }, {rootMargin:'250px'});
+      aiComputeObserver_.observe(card);
     }
 
     function renderLaborProductivityChart(data) {
@@ -11644,6 +11772,8 @@
         sectoralBalance: { title: 'US Sectoral Balances', data: fullMacroData, type: 'bar', datasets: getSectoralBalanceDatasets, options: () => getZoomSingleAxisOptions({ yTickCallback: value => Number(value).toFixed(1) + '%' }) },
         laborProductivity: { title: '미국 노동생산성', data: fullLaborProductivityData, type: 'line', datasets: getLaborProductivityDatasets, options: () => getZoomDualAxisOptions('%', 'Index') },
         employmentSurvey: { title: '미국 비농업 고용건수: 가계조사 vs 기업조사', data: fullEmploymentSurveyData, type: 'line', datasets: getEmploymentSurveyDatasets, options: () => getEmploymentSurveyChartOptions() },
+        aiTokenPrice: {title:'AI 토큰 가격 지수', data:aiComputeRows_, type:'line', datasets:rows => getAiComputeDatasets_(rows,'token'), options:() => getAiComputeOptions_('token',true,aiComputeRows_)},
+        aiGpuRental: {title:'AI GPU 임대료', data:aiComputeRows_, type:'line', datasets:rows => getAiComputeDatasets_(rows,'gpu'), options:() => getAiComputeOptions_('gpu',true,aiComputeRows_)},
         unemployment: { title: '미국 실업률', data: fullUnemploymentData, type: 'line', datasets: getUnemploymentDatasets, options: () => getUnemploymentOptions(true) },
         rateDecomposition: { title: '미국 10년 금리분해', data: fullRateDecompositionData, type: 'line', datasets: getRateDecompositionDatasets, options: () => getZoomDualAxisOptions('%', '%') },
         usCurveSp500: { title: '미국 장단기 금리차 · S&P500', data: fullUsCurveSp500Data, type: 'line', datasets: getUsCurveSp500Datasets, options: () => getUsCurveSp500Options(true) },
