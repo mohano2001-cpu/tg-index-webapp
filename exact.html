@@ -1529,7 +1529,7 @@
 
 <style id="tg-export-status-cards-v4">#page-exportStats .export-status-card{--export-tone:#73b7ff;--export-tone-rgb:115, 183, 255;border-top-color:rgba(var(--export-tone-rgb), .52)!important;background:linear-gradient(180deg, rgba(var(--export-tone-rgb), .075) 0, rgba(var(--export-tone-rgb), .018) 58px, transparent 112px), linear-gradient(180deg, #121e2e, #0b1421)!important;min-width:0!important;position:relative!important;box-shadow:0 12px 24px #0000002e,inset 0 1px #ffffff0e!important}#page-exportStats .export-status-card:before{content:"";z-index:2;background:linear-gradient(90deg, transparent, var(--export-tone) 18%, var(--export-tone) 82%, transparent);height:2px;box-shadow:0 0 12px rgba(var(--export-tone-rgb), .38);pointer-events:none;border-radius:0 0 999px 999px;position:absolute;top:0;left:12px;right:12px}#page-exportStats .tone-base{--export-tone:#9d8cff;--export-tone-rgb:157,140,255}#page-exportStats .tone-accelerating{--export-tone:#36d7b7;--export-tone-rgb:54,215,183}#page-exportStats .tone-weak{--export-tone:#ff6681;--export-tone-rgb:255,102,129}#page-exportStats .tone-slowing{--export-tone:#f7bd45;--export-tone-rgb:247,189,69}#page-exportStats .tone-recovering{--export-tone:#61adff;--export-tone-rgb:97,173,255}#page-exportStats .export-status-title{color:#eef5fc!important;min-width:0!important;text-shadow:none!important}#page-exportStats .export-status-title>span{text-overflow:ellipsis!important;white-space:nowrap!important;min-width:0!important;overflow:hidden!important}#page-exportStats .export-status-title>em{border-color:rgba(var(--export-tone-rgb), .28)!important;background:rgba(var(--export-tone-rgb), .12)!important;color:var(--export-tone)!important;flex:none!important;box-shadow:inset 0 1px #ffffff0e!important}#page-exportStats .export-status-chip-list{min-width:0!important;overflow-x:hidden!important}#page-exportStats .export-status-chip{box-sizing:border-box!important;background:linear-gradient(#182537f5,#101a29f5)!important;border-color:#7e9dc12e!important;align-items:center!important;min-width:0!important;max-width:100%!important;height:auto!important;min-height:44px!important;overflow:hidden!important}#page-exportStats .export-status-chip:hover,#page-exportStats .export-status-chip:focus-visible{border-color:rgba(var(--export-tone-rgb), .5)!important;background:linear-gradient(180deg, rgba(var(--export-tone-rgb), .12), #101a29f5)!important}#page-exportStats .export-status-chip.active{border-color:rgba(var(--export-tone-rgb), .68)!important;box-shadow:0 0 0 2px rgba(var(--export-tone-rgb), .1), inset 0 1px 0 #ffffff0e!important}#page-exportStats .export-status-item{flex:1 1 0!important;min-width:0!important;max-width:100%!important;overflow:hidden!important}#page-exportStats .export-status-item>strong,#page-exportStats .export-status-company{box-sizing:border-box!important;text-overflow:ellipsis!important;white-space:nowrap!important;width:100%!important;min-width:0!important;max-width:100%!important;display:block!important;overflow:hidden!important}#page-exportStats .export-status-item>strong{color:#f4f8fc!important;font-size:12px!important;line-height:1.2!important}#page-exportStats .export-status-company{color:#91a4ba!important;font-size:9px!important;line-height:1.2!important}#page-exportStats .export-status-numbers{flex:none!important;min-width:0!important;max-width:42%!important;overflow:hidden!important}#page-exportStats .export-status-numbers>b,#page-exportStats .export-status-numbers>small{text-overflow:ellipsis!important;white-space:nowrap!important;max-width:100%!important;display:block!important;overflow:hidden!important}</style>
 
-<script>window.TG_EXACT_BUILD_VERSION="2026-12-14.2";</script>
+<script>window.TG_EXACT_BUILD_VERSION="2026-12-14.3";</script>
   <script type="module" crossorigin src="/tg-index-webapp/assets/exact-DSytui7y.js"></script>
 </head>
 
@@ -1659,8 +1659,19 @@
       <section class="chart-card chart-card-clickable" onclick="openZoomChart('laborProductivity')"><div class="chart-header"><div><h2>미국 노동생산성</h2><p>노동생산성 YoY(%) / 노동생산성 지수 · 탭하면 확대</p></div></div><canvas id="laborProductivityChart"></canvas></section>
       <section class="chart-card chart-card-clickable" onclick="openZoomChart('employmentSurvey')"><div class="chart-header"><div><h2>미국 비농업 고용건수: 가계조사 vs 기업조사</h2><p>좌측축: 가계조사(억명) / 우측축: 기업조사(억명) · 탭하면 확대</p></div></div><canvas id="employmentSurveyChart"></canvas></section>
 <section class="chart-card chart-card-clickable" id="unemploymentCard" onclick="openZoomChart('unemployment')"><div class="chart-header"><div><h2>미국 실업률</h2><p id="unemploymentSummary">U-3 · 계절조정 · 월간(%) · BLS / FRED</p></div></div><div id="unemploymentStatus" role="status">자료 확인 중</div><button id="unemploymentRetry" class="range-btn" type="button" hidden onclick="event.stopPropagation();loadUnemploymentData_()">다시 불러오기</button><canvas id="unemploymentChart"></canvas></section>
-<section class="chart-card chart-card-clickable" id="aiTokenPriceCard" onclick="openZoomChart('aiTokenPrice')"><div class="chart-header"><div><h2>AI 토큰 가격 지수</h2><p>주요 모델 API 공시가격 · <span id="aiComputeBase"></span> · <a href="https://modelpricewatch.com/price-index/" target="_blank" rel="noopener" onclick="event.stopPropagation()">ModelPriceWatch (CC BY 4.0)</a></p></div></div><div class="range-box" onclick="event.stopPropagation()"><button class="range-btn active" id="aiComputeWeekly" type="button" aria-pressed="true" onclick="setAiComputeMode_('weekly')">장기 (주간)</button><button class="range-btn" id="aiComputeDaily" type="button" aria-pressed="false" onclick="setAiComputeMode_('daily')">최근 (일간)</button></div><div id="aiComputeStatus" role="status">자료 확인 중</div><button id="aiComputeRetry" class="range-btn" type="button" hidden onclick="event.stopPropagation();loadAiComputeData_()">다시 불러오기</button><canvas id="aiTokenPriceChart"></canvas></section>
-<section class="chart-card chart-card-clickable" id="aiGpuRentalCard" onclick="openZoomChart('aiGpuRental')"><div class="chart-header"><div><h2>AI GPU 임대료</h2><p>온디맨드 중앙값 · USD/GPU시간 · <a id="aiComputeGpuSource" href="https://getdeploying.com/gpus/" target="_blank" rel="noopener" onclick="event.stopPropagation()">GetDeploying (CC BY 4.0)</a></p></div></div><canvas id="aiGpuRentalChart"></canvas></section>
+<style>
+#aiComputeComposite{padding-bottom:12px}
+#aiComputeComposite .ai-compute-panel{position:relative;padding:8px 0 0}
+#aiGpuRentalCard{border-top:1px solid rgba(136,166,196,.24)}
+#aiGpuRentalCard .tg-date-range-control{display:none!important}
+#aiComputeComposite .ai-compute-modes{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+#aiComputeComposite .ai-compute-modes .range-btn{min-width:90px;min-height:32px;padding:5px 10px;white-space:nowrap}
+#aiComputeComposite .chart-header a{color:#93c5fd;text-underline-offset:2px}
+#aiComputeComposite #aiTokenPriceChart{height:320px!important}
+#aiComputeComposite #aiGpuRentalChart{height:245px!important}
+@media(max-width:620px){#aiComputeComposite #aiTokenPriceChart{height:240px!important}#aiComputeComposite #aiGpuRentalChart{height:210px!important}}
+</style><section id="aiComputeComposite" class="chart-card"><div class="ai-compute-panel chart-card-clickable" id="aiTokenPriceCard" onclick="openZoomChart('aiTokenPrice')"><div class="chart-header"><div><h2>AI 토큰 가격 지수</h2><p>토큰 가격 지수 · <span id="aiComputeBase"></span> · <a id="aiComputeTokenSource" href="https://computescreener.com/methodology" target="_blank" rel="noopener" onclick="event.stopPropagation()">Compute Screener · OpenRouter (CC BY 4.0)</a></p></div></div><div class="ai-compute-modes" onclick="event.stopPropagation()"><button class="range-btn active" id="aiComputeComparison" type="button" aria-pressed="true" onclick="setAiComputeMode_('comparison')">2025년부터</button><button class="range-btn" id="aiComputeWeekly" type="button" aria-pressed="false" onclick="setAiComputeMode_('weekly')">장기 (주간)</button><button class="range-btn" id="aiComputeDaily" type="button" aria-pressed="false" onclick="setAiComputeMode_('daily')">최근 (일간)</button></div><div id="aiComputeStatus" role="status">자료 확인 중</div><button id="aiComputeRetry" class="range-btn" type="button" hidden onclick="event.stopPropagation();loadAiComputeData_()">다시 불러오기</button><canvas id="aiTokenPriceChart"></canvas></div>
+<div class="ai-compute-panel chart-card-clickable" id="aiGpuRentalCard" onclick="openZoomChart('aiGpuRental')"><div class="chart-header"><div><h2>AI GPU 임대료</h2><p>온디맨드 임대료 · USD/GPU시간 · <a id="aiComputeGpuSource" href="https://getdeploying.com/gpus/" target="_blank" rel="noopener" onclick="event.stopPropagation()">GetDeploying (CC BY 4.0)</a></p></div></div><canvas id="aiGpuRentalChart"></canvas></div></section>
     </main>
 
     <main id="page-economic" class="page">
@@ -3019,7 +3030,7 @@
     const domHtmlCache_ = typeof WeakMap !== 'undefined' ? new WeakMap() : null;
     const chartRenderKeys_ = {};
     const EXPECTED_DASHBOARD_SCHEMA_VERSION = '2026-07-20.1';
-    const LOADED_APP_BUILD_VERSION = "2026-12-14.2";
+    const LOADED_APP_BUILD_VERSION = "2026-12-14.3";
     const APP_DEPLOYMENT_URL = window.location.href;
     const APP_UPDATE_CHECK_INTERVAL_MS = 60 * 1000;
     let latestAppBuildVersion_ = LOADED_APP_BUILD_VERSION;
@@ -9185,7 +9196,7 @@
         const canvas = document.getElementById(canvasId);
         if (!canvas) return;
 
-        const card = canvas.closest('.chart-card');
+        const card = canvas.closest('.ai-compute-panel,.chart-card');
         if (!card) return;
 
         const headerText = card.querySelector('.chart-header > div');
@@ -9534,11 +9545,51 @@
     let aiComputeRows_ = [];
     let aiComputeObserver_;
     let aiComputeLoading_ = false;
-    let aiComputeMode_ = 'weekly';
+    let aiComputeMode_ = 'comparison';
     let aiComputeToken_;
     const aiComputeHistory_ = {};
     const aiComputeCharts_ = {};
     const aiComputeLatest_ = {};
+    let aiComputeHoverDate_ = '';
+    let aiComputeRangeLinked_ = false;
+    const aiComputeCursor_ = {
+      id:'tgAiComputeCursor',
+      afterEvent(chart, args) {
+        const scale = chart.scales.x;
+        const next = args.inChartArea && args.event.type !== 'mouseout' ? chart.data.labels[scale.getValueForPixel(args.event.x)] || '' : '';
+        if (next === aiComputeHoverDate_) return;
+        aiComputeHoverDate_ = next;
+        args.changed = true;
+        for (const peer of Object.values(aiComputeCharts_)) if (peer !== chart) peer.draw();
+      },
+      afterDatasetsDraw(chart) {
+        const index = chart.data.labels.indexOf(aiComputeHoverDate_);
+        if (index < 0) return;
+        const x = chart.scales.x.getPixelForValue(index);
+        if (x < chart.chartArea.left || x > chart.chartArea.right) return;
+        const {ctx,chartArea} = chart;
+        ctx.save();
+        ctx.strokeStyle = 'rgba(200,217,234,0.75)';
+        ctx.beginPath(); ctx.moveTo(x,chartArea.top); ctx.lineTo(x,chartArea.bottom); ctx.stroke();
+        ctx.restore();
+      }
+    };
+
+    function linkAiComputeRanges_() {
+      const panel = document.getElementById('aiComputeComposite');
+      if (!panel || aiComputeRangeLinked_) return;
+      aiComputeRangeLinked_ = true;
+      panel.addEventListener('input', event => {
+        const input = event.target;
+        if (!input.matches('#aiTokenPriceCard .tg-date-range-control input')) return;
+        const index = [...input.closest('.tg-date-range-control').querySelectorAll('input')].indexOf(input);
+        const peer = panel.querySelectorAll('#aiGpuRentalCard .tg-date-range-control input')[index];
+        if (peer) { peer.value = input.value; peer.dispatchEvent(new Event('input', {bubbles:true})); }
+      });
+      panel.addEventListener('click', event => {
+        if (event.target.closest('#aiTokenPriceCard .tg-date-range-reset')) panel.querySelector('#aiGpuRentalCard .tg-date-range-reset')?.click();
+      },true);
+    }
 
     function buildAiComputeRows_(token, gpu) {
       function collect(rows, dateKey, fields) {
@@ -9598,7 +9649,8 @@
       const items = kind === 'token' ? [['token','토큰 가격 지수','#f5ac49']] : [
         ['h100','H100','#60a5fa'], ['h200','H200','#d68af4'], ['b200','B200','#f98268']
       ];
-      return items.map(([key,label,color]) => ({label, data:rows.map(row => row[key]), borderColor:color, backgroundColor:color, borderWidth:2, pointRadius:0, tension:0, spanGaps:false}));
+      return items.map(([key,label,color]) => ({label, data:rows.map(row => row[key]), borderColor:color, backgroundColor:color, borderWidth:2, pointRadius:0, tension:0,
+        yAxisID:key === 'b200' ? 'yB200' : 'y', spanGaps:aiComputeMode_ === 'comparison' && kind === 'gpu'}));
     }
 
     function getAiComputeOptions_(kind, zoom, rows) {
@@ -9608,6 +9660,17 @@
       options.scales.y.title = {display:true, text:unit, color:'#9ca3af'};
       options.scales.y.afterFit = scale => { scale.width = 65; };
       options.scales.x.ticks.maxTicksLimit = window.innerWidth < 620 ? 3 : 7;
+      if (kind === 'gpu') {
+        options.scales.yB200 = {position:'right', afterFit:scale=>{scale.width=65;}, ticks:{color:'#f98268',callback:extra.yTickCallback}, grid:{drawOnChartArea:false}};
+      } else {
+        const y = options.scales.y;
+        y.position = 'right';
+        if (!zoom) {
+          options.layout = {padding:{left:65}};
+          options.scales.x.ticks.color = 'transparent';
+          options.scales.x.afterFit = scale => { scale.height = 10; };
+        }
+      }
       if (kind === 'token') {
         const callbacks = options.plugins.tooltip.callbacks ||= {};
         callbacks.afterLabel = context => {
@@ -9628,16 +9691,18 @@
         if (!rows.length || shouldSkipChartRender_(aiComputeCharts_[kind], id, rows)) continue;
         if (aiComputeCharts_[kind]) aiComputeCharts_[kind].destroy();
         rememberChartRender_(id, rows);
-        aiComputeCharts_[kind] = new Chart(ctx, {type:'line', data:{labels:rows.map(row => row.date), datasets:getAiComputeDatasets_(rows, kind)}, options:getAiComputeOptions_(kind, false, rows)});
+        aiComputeCharts_[kind] = new Chart(ctx, {type:'line', data:{labels:rows.map(row => row.date), datasets:getAiComputeDatasets_(rows, kind)}, options:getAiComputeOptions_(kind, false, rows), plugins:[aiComputeCursor_]});
         setChartUpdateDate_(id, aiComputeLatest_[kind]);
       }
+      linkAiComputeRanges_();
     }
 
     function setAiComputeMode_(mode) {
-      if (aiComputeLoading_ || !['weekly','daily'].includes(mode) || aiComputeMode_ === mode) return;
+      if (aiComputeLoading_ || !['comparison','weekly','daily'].includes(mode) || aiComputeMode_ === mode) return;
       aiComputeMode_ = mode;
+      aiComputeHoverDate_ = '';
       if (typeof tgIndividualRanges_ !== 'undefined') for (const id of ['aiTokenPriceChart','aiGpuRentalChart']) {
-        const shown = document.querySelector('#'+id)?.closest('.chart-card')?.querySelector('.tg-date-range-reset:not([disabled])');
+        const shown = document.querySelector('#'+id)?.closest('.ai-compute-panel')?.querySelector('.tg-date-range-reset:not([disabled])');
         shown?.click();
       }
       loadAiComputeData_();
@@ -9655,12 +9720,18 @@
       const timer = setTimeout(() => controller.abort(), 12000);
       try {
         const weekly = aiComputeMode_ === 'weekly';
+        const comparison = aiComputeMode_ === 'comparison';
         const request = async url => {
           const response = await fetch(url, {signal:controller.signal});
           if (!response.ok) throw new Error('AI cost data HTTP ' + response.status);
           return response.json();
         };
-        if (!aiComputeHistory_[aiComputeMode_]) {
+        if (!aiComputeHistory_[aiComputeMode_] && comparison) {
+          const payload = await request('https://mohano2001-cpu.github.io/tg-index-webapp/data/ai-compute-comparison.json');
+          if (!Array.isArray(payload.rows) || payload.rows.length < 400 || !payload.rows.some(row=>row[0]===payload.base && row[1]===100)) throw new Error('Invalid comparison');
+          aiComputeHistory_.comparison = payload.rows.map(([date,token,tokenPrice,h100,h200,b200])=>({date,token,tokenPrice,h100,h200,b200}));
+          aiComputeHistory_.comparisonBase = payload.base;
+        } else if (!aiComputeHistory_[aiComputeMode_]) {
           const [token,gpu] = await Promise.all([aiComputeToken_ || request('https://modelpricewatch.com/api/v1/price-index.json'), request(weekly ?
             'https://mohano2001-cpu.github.io/tg-index-webapp/data/ai-compute-weekly.json' :
             'https://raw.githubusercontent.com/scienceinquiry12-max/tensorcore-gpu-prices/main/data/history.json')]);
@@ -9672,15 +9743,19 @@
         const firstToken = rows.find(row => row.token !== null);
         if (!firstToken) throw new Error('No token history');
         aiComputeLatest_.token = latestToken.tokenDate || latestToken.date;
-        aiComputeLatest_.gpu = rows.findLast(row => row.h100 !== null && row.h200 !== null && row.b200 !== null).date;
-        document.getElementById('aiComputeBase').textContent = (firstToken.tokenDate || firstToken.date) + ' = 100';
-        document.getElementById('aiComputeWeekly').setAttribute('aria-pressed',String(weekly));
-        document.getElementById('aiComputeDaily').setAttribute('aria-pressed',String(!weekly));
-        document.getElementById('aiComputeWeekly').classList.toggle('active',weekly);
-        document.getElementById('aiComputeDaily').classList.toggle('active',!weekly);
+        aiComputeLatest_.gpu = rows.findLast(row => row.h100 !== null || row.h200 !== null || row.b200 !== null).date;
+        document.getElementById('aiComputeBase').textContent = (comparison ? aiComputeHistory_.comparisonBase : firstToken.tokenDate || firstToken.date) + ' = 100';
+        for (const [id,active] of [['aiComputeComparison',comparison],['aiComputeWeekly',weekly],['aiComputeDaily',!comparison && !weekly]]) {
+          const button = document.getElementById(id);
+          button.setAttribute('aria-pressed',String(active));
+          button.classList.toggle('active',active);
+        }
+        const tokenSource = document.getElementById('aiComputeTokenSource');
+        tokenSource.href = comparison ? 'https://computescreener.com/methodology' : 'https://modelpricewatch.com/price-index/';
+        tokenSource.textContent = comparison ? 'Compute Screener · OpenRouter (CC BY 4.0 · 재구성)' : 'ModelPriceWatch (CC BY 4.0)';
         const gpuSource = document.getElementById('aiComputeGpuSource');
-        gpuSource.href = weekly ? 'https://getdeploying.com/gpus' : 'https://tensorcore.si/gpu-price-index/';
-        gpuSource.textContent = weekly ? 'GetDeploying (CC BY 4.0)' : 'TensorCore.si GPU Price Index';
+        gpuSource.href = comparison ? 'https://computescreener.com/methodology' : weekly ? 'https://getdeploying.com/gpus' : 'https://tensorcore.si/gpu-price-index/';
+        gpuSource.textContent = comparison ? 'Compute Screener · 초기 주간 및 재구성 포함' : weekly ? 'GetDeploying (CC BY 4.0)' : 'TensorCore.si GPU Price Index';
         aiComputeRows_ = rows;
         status.hidden = true;
         aiComputeObserver_?.disconnect();
@@ -11531,7 +11606,7 @@
       // 확대 모달의 zoomCanvas는 화면이 좁아질 수 있어 우선 일반 차트카드에만 적용
       if (canvas.id === 'zoomCanvas') return;
 
-      const card = canvas.closest('.chart-card');
+      const card = canvas.closest('.ai-compute-panel,.chart-card');
       if (!card) return;
 
       const old = card.querySelector('.dataset-toggle-row');
@@ -13333,7 +13408,7 @@ function tgRangeSyncControls_(state) {
 }
 function tgRangeMount_(state) {
   var chart=state.chart;if(!chart||!chart.canvas?.isConnected)return;
-  var card=chart.canvas.closest('.chart-card'),header=card?.querySelector('.chart-header > div');
+  var card=chart.canvas.closest('.ai-compute-panel,.chart-card'),header=card?.querySelector('.chart-header > div');
   if(state.source.mode==='export')header=chart.canvas.closest('.export-chart-card')?.querySelector('.export-chart-heading')||chart.canvas.parentElement?.previousElementSibling;
   if(state.source.mode==='points')header=chart.canvas.closest('.korea-cycle-panel')?.querySelector('.korea-cycle-panel-header');
   if(!header)return;
