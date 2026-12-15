@@ -1529,7 +1529,7 @@
 
 <style id="tg-export-status-cards-v4">#page-exportStats .export-status-card{--export-tone:#73b7ff;--export-tone-rgb:115, 183, 255;border-top-color:rgba(var(--export-tone-rgb), .52)!important;background:linear-gradient(180deg, rgba(var(--export-tone-rgb), .075) 0, rgba(var(--export-tone-rgb), .018) 58px, transparent 112px), linear-gradient(180deg, #121e2e, #0b1421)!important;min-width:0!important;position:relative!important;box-shadow:0 12px 24px #0000002e,inset 0 1px #ffffff0e!important}#page-exportStats .export-status-card:before{content:"";z-index:2;background:linear-gradient(90deg, transparent, var(--export-tone) 18%, var(--export-tone) 82%, transparent);height:2px;box-shadow:0 0 12px rgba(var(--export-tone-rgb), .38);pointer-events:none;border-radius:0 0 999px 999px;position:absolute;top:0;left:12px;right:12px}#page-exportStats .tone-base{--export-tone:#9d8cff;--export-tone-rgb:157,140,255}#page-exportStats .tone-accelerating{--export-tone:#36d7b7;--export-tone-rgb:54,215,183}#page-exportStats .tone-weak{--export-tone:#ff6681;--export-tone-rgb:255,102,129}#page-exportStats .tone-slowing{--export-tone:#f7bd45;--export-tone-rgb:247,189,69}#page-exportStats .tone-recovering{--export-tone:#61adff;--export-tone-rgb:97,173,255}#page-exportStats .export-status-title{color:#eef5fc!important;min-width:0!important;text-shadow:none!important}#page-exportStats .export-status-title>span{text-overflow:ellipsis!important;white-space:nowrap!important;min-width:0!important;overflow:hidden!important}#page-exportStats .export-status-title>em{border-color:rgba(var(--export-tone-rgb), .28)!important;background:rgba(var(--export-tone-rgb), .12)!important;color:var(--export-tone)!important;flex:none!important;box-shadow:inset 0 1px #ffffff0e!important}#page-exportStats .export-status-chip-list{min-width:0!important;overflow-x:hidden!important}#page-exportStats .export-status-chip{box-sizing:border-box!important;background:linear-gradient(#182537f5,#101a29f5)!important;border-color:#7e9dc12e!important;align-items:center!important;min-width:0!important;max-width:100%!important;height:auto!important;min-height:44px!important;overflow:hidden!important}#page-exportStats .export-status-chip:hover,#page-exportStats .export-status-chip:focus-visible{border-color:rgba(var(--export-tone-rgb), .5)!important;background:linear-gradient(180deg, rgba(var(--export-tone-rgb), .12), #101a29f5)!important}#page-exportStats .export-status-chip.active{border-color:rgba(var(--export-tone-rgb), .68)!important;box-shadow:0 0 0 2px rgba(var(--export-tone-rgb), .1), inset 0 1px 0 #ffffff0e!important}#page-exportStats .export-status-item{flex:1 1 0!important;min-width:0!important;max-width:100%!important;overflow:hidden!important}#page-exportStats .export-status-item>strong,#page-exportStats .export-status-company{box-sizing:border-box!important;text-overflow:ellipsis!important;white-space:nowrap!important;width:100%!important;min-width:0!important;max-width:100%!important;display:block!important;overflow:hidden!important}#page-exportStats .export-status-item>strong{color:#f4f8fc!important;font-size:12px!important;line-height:1.2!important}#page-exportStats .export-status-company{color:#91a4ba!important;font-size:9px!important;line-height:1.2!important}#page-exportStats .export-status-numbers{flex:none!important;min-width:0!important;max-width:42%!important;overflow:hidden!important}#page-exportStats .export-status-numbers>b,#page-exportStats .export-status-numbers>small{text-overflow:ellipsis!important;white-space:nowrap!important;max-width:100%!important;display:block!important;overflow:hidden!important}</style>
 
-<script>window.TG_EXACT_BUILD_VERSION="2026-12-15.1";</script>
+<script>window.TG_EXACT_BUILD_VERSION="2026-12-15.2";</script>
   <script type="module" crossorigin src="/tg-index-webapp/assets/exact-DSytui7y.js"></script>
 </head>
 
@@ -2237,24 +2237,98 @@
 
 
     <main id="page-supplyMap" class="page">
-      <style>
-        .supply-map-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 12px}
-        .supply-map-head h2{margin:0;font-size:20px}
-        .supply-map-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
-        .supply-map-actions .range-btn{min-height:34px;padding:6px 12px;min-width:0;white-space:normal}
-        .supply-map-open{display:inline-flex;align-items:center;min-height:34px;color:#bfdbfe;white-space:nowrap}
-        .supply-map-frame{display:block;width:100%;height:clamp(500px,78dvh,950px);border:1px solid rgba(148,163,184,.28);border-radius:8px;background:#101827}
-      </style>
-      <div class="supply-map-head"><h2>공급망지도</h2><a class="supply-map-open" id="supplyMapOriginal" href="https://sejongdata.com/company/map/semiconductor" target="_blank" rel="noopener noreferrer">세종데이터 원본 열기 ↗</a></div>
-      <div class="supply-map-actions" role="group" aria-label="공급망 지도 선택">
-        <button type="button" class="range-btn active" data-supply-map="semiconductor" aria-pressed="true" onclick="loadSupplyMap_('semiconductor')">반도체</button>
-        <button type="button" class="range-btn" data-supply-map="petrochem" aria-pressed="false" onclick="loadSupplyMap_('petrochem')">석유화학·정유</button>
-        <button type="button" class="range-btn" data-supply-map="steel" aria-pressed="false" onclick="loadSupplyMap_('steel')">철강</button>
-        <button type="button" class="range-btn" data-supply-map="samsung-robot" aria-pressed="false" onclick="loadSupplyMap_('samsung-robot')">삼성 로봇</button>
-        <button type="button" class="range-btn" data-supply-map="hyundai-robot" aria-pressed="false" onclick="loadSupplyMap_('hyundai-robot')">현대차 아틀라스</button>
-      </div>
-      <iframe class="supply-map-frame" id="supplyMapFrame" title="세종데이터 공급망지도" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe>
-    </main>
+  <style>#page-supplyMap{--sm-line:#28384d;--sm-muted:#aebdd1;--sm-accent:#86c9ff;color:#eef5ff}
+#page-supplyMap .sm-header,#page-supplyMap .sm-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#page-supplyMap .sm-header{justify-content:space-between;gap:12px;padding:14px 0}
+#page-supplyMap h2,#page-supplyMap h3,#page-supplyMap h4{margin:0;letter-spacing:0}
+#page-supplyMap h2{font-size:21px}#page-supplyMap h3{font-size:17px}#page-supplyMap h4{font-size:14px}
+#page-supplyMap .sm-meta{color:var(--sm-muted);font-size:13px;margin-top:5px}
+#page-supplyMap a{color:var(--sm-accent)}
+#page-supplyMap .sm-filterbar{border-block:1px solid var(--sm-line);padding:10px 0;justify-content:space-between}
+#tg-map-query{flex:1 1 235px;max-width:360px;min-width:0;padding:8px 11px;border:1px solid var(--sm-line);border-radius:8px;background:#101a29;color:#eef5ff;font-size:16px}
+#page-supplyMap .sm-band{padding:15px 0;border-bottom:1px solid var(--sm-line)}
+#page-supplyMap .sm-band>h3{margin-bottom:10px}
+#page-supplyMap .sm-row{margin:8px 0;border-bottom:1px solid var(--sm-line)}
+#page-supplyMap summary{cursor:pointer;min-height:38px;padding:9px 0;color:#e1ecfb}
+#page-supplyMap .sm-count{color:var(--sm-accent);margin-inline-start:8px;font-size:12px}
+#page-supplyMap .sm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,175px),1fr));gap:8px;padding:5px 0 10px}
+#page-supplyMap .sm-company{display:grid;align-content:start;gap:5px;min-height:79px;padding:10px;background:#101a29;border:1px solid var(--sm-line);border-radius:8px;color:inherit;text-align:left;cursor:pointer;overflow-wrap:anywhere}
+#page-supplyMap .sm-company:hover,#page-supplyMap .sm-company:focus-visible{border-color:var(--sm-accent)}
+#page-supplyMap .sm-company small{color:var(--sm-muted);line-height:1.45}
+#page-supplyMap .sm-tag{color:#92e0c7;font-size:12px}#page-supplyMap .sm-tag[data-type="cand"]{color:#f5cc80}
+#page-supplyMap .sm-scroll{overflow-x:auto}#page-supplyMap table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+#page-supplyMap td,#page-supplyMap th{padding:7px 9px;border-bottom:1px solid var(--sm-line)}
+#page-supplyMap .sm-dialog{width:min(calc(100% - 28px),520px);max-height:85dvh;border:1px solid var(--sm-line);border-radius:8px;background:#101a29;color:inherit;padding:10px 16px 16px;overflow:auto}
+#page-supplyMap .sm-dialog::backdrop{background:rgba(4,9,17,.75)}
+#page-supplyMap .sm-robot{display:grid;grid-template:repeat(5,auto)/repeat(3,minmax(0,1fr));align-items:center;gap:6px;max-width:490px;margin:8px auto 14px;padding:12px;border:1px solid var(--sm-line);border-radius:8px;background:#101a29}
+#page-supplyMap .sm-robot button{min-width:0;white-space:normal}#page-supplyMap .sm-robot svg{grid-area:1/1/6/4;width:100%;height:235px;color:#426080;pointer-events:none}
+#page-supplyMap .sm-robot button{z-index:1}
+#page-supplyMap .sm-column{max-width:510px;margin-inline:auto;padding:10px 0 18px}
+#page-supplyMap .sm-nav{margin-bottom:14px;gap:5px}
+#page-supplyMap .sm-nav>button{border-radius:8px;margin:0;padding-inline:9px;min-height:38px}
+#page-supplyMap .sm-hero,#page-supplyMap .sm-band{border:1px solid var(--sm-line);border-radius:8px;background:#0e1724;padding:16px;margin-bottom:12px}
+#page-supplyMap .sm-hero .sm-header{padding:0;margin-bottom:12px;font-size:12px}
+#page-supplyMap .sm-hero h2{white-space:pre-line;line-height:1.35}
+#page-supplyMap .sm-headline{margin:9px 0 14px;font-weight:700;font-size:14px}
+#page-supplyMap .sm-filterbar{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;border:0;padding:8px 0 14px}
+#page-supplyMap .sm-filterbar .sm-controls:empty{display:none}
+#page-supplyMap .sm-filterbar button{padding-inline:7px}
+#page-supplyMap .sm-search{display:flex;align-items:center;gap:9px;width:100%;min-width:0;box-sizing:border-box;padding:0 11px;border:1px solid var(--sm-line);border-radius:8px;background:#101a29;color:var(--sm-muted)}
+#page-supplyMap .sm-search svg{flex:0 0 17px;width:17px}
+#page-supplyMap #tg-map-query{width:100%;max-width:none;border:0;background:transparent;padding:11px 0}
+#page-supplyMap .sm-meter{height:8px;display:flex;gap:2px;overflow:hidden;border-radius:8px}
+#page-supplyMap .sm-swatch{background:var(--tone);flex:var(--weight,0);min-width:0}
+#page-supplyMap .sm-legend{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;margin-top:8px;color:var(--sm-muted);font-size:12px}
+#page-supplyMap .sm-legend span::before{content:'';display:inline-block;width:8px;height:8px;margin-inline-end:5px;border-radius:2px;background:var(--tone)}
+#page-supplyMap .sm-pipeline,#page-supplyMap .sm-facts{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:5px}
+#page-supplyMap .sm-pipeline>button,#page-supplyMap .sm-fact{min-width:0;min-height:63px;display:grid;align-content:center;gap:3px;padding:5px;background:#151f2f;border:1px solid var(--sm-line);border-radius:8px;text-align:center;white-space:normal;overflow-wrap:anywhere}
+#page-supplyMap .sm-pipeline>button{position:relative;font-size:12px}
+#page-supplyMap .sm-pipeline>button:not(:last-child)::after{content:'';position:absolute;right:-6px;top:46%;border-left:4px solid var(--sm-accent);border-top:3px solid transparent;border-bottom:3px solid transparent}
+#page-supplyMap .sm-pipeline small,#page-supplyMap .sm-fact small{color:var(--sm-muted);font-size:11px}
+#page-supplyMap .sm-fact{align-content:start;text-align:left;padding:8px;word-break:keep-all}
+#page-supplyMap .sm-group{margin:12px 0 2px}
+#page-supplyMap .sm-tree{margin:9px 0 2px;border-left:1px solid var(--sm-line);padding-left:13px}
+#page-supplyMap .sm-row{margin:0;border-bottom:1px solid var(--sm-line)}
+#page-supplyMap .sm-row:last-child{border-bottom:0}
+#page-supplyMap .sm-row>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:start;position:relative;padding:10px 0;list-style:none}
+#page-supplyMap .sm-row>summary::-webkit-details-marker{display:none}
+#page-supplyMap .sm-row>summary::before{content:'';position:absolute;top:15px;left:-18px;width:8px;height:8px;border:2px solid #78b9fa;border-radius:50%;background:#0e1724}
+#page-supplyMap .sm-row[open]>summary::before{background:#78b9fa}
+#page-supplyMap .sm-row>summary .sm-count::after{content:' ›'}
+#page-supplyMap .sm-row[open]>summary .sm-count::after{content:' ⌄'}
+#page-supplyMap .sm-row>summary small{color:var(--sm-muted);font-size:12px}
+#page-supplyMap .sm-grid{display:block;margin:0 0 8px;padding:0;background:#111d2c;border-radius:8px}
+#page-supplyMap .sm-company{width:100%;min-height:0;grid-template-columns:1fr auto;padding:9px 10px;border:0;border-bottom:1px solid var(--sm-line);border-radius:0;background:transparent}
+#page-supplyMap .sm-company:last-child{border-bottom:0}
+#page-supplyMap .sm-company:hover,#page-supplyMap .sm-company:focus-visible{background:#1b2a41}
+#page-supplyMap .sm-company small{grid-column:1/-1}
+#page-supplyMap .sm-company .sm-tag{align-self:start}
+#page-supplyMap .sm-robot{position:relative;display:block;width:min(100%,275px);height:255px;margin:6px auto 12px;background:none;border:0}
+#page-supplyMap .sm-robot svg{width:100%;height:100%;color:#6d8cae}
+#page-supplyMap .sm-robot button{position:absolute;translate:-50% -50%;display:grid;place-items:center;width:30px;height:30px;min-width:0;min-height:0;padding:0;margin:0;border-radius:50%;background:#225492;color:#fff;box-shadow:0 0 0 2px #c1dcfb}
+#page-supplyMap .sm-robot button.active{background:#17263d;box-shadow:0 0 0 3px #87c6ff}
+#page-supplyMap .sm-parts{margin:6px 0 12px}
+</style>
+  <div class="sm-column">
+    <div id="tg-map-nav" class="sm-controls sm-nav" role="group" aria-label="공급망 지도 선택"></div>
+    <header class="sm-hero">
+      <div class="sm-header"><span class="sm-meta" id="tg-map-asof"></span><a id="tg-map-source" target="_blank" rel="noopener noreferrer">세종데이터 기준 ↗</a></div>
+      <h2 id="tg-map-title">공급망지도</h2>
+      <p id="tg-map-headline" class="sm-headline"></p>
+      <div id="tg-map-overview"></div>
+    </header>
+    <div class="sm-filterbar">
+      <div id="tg-map-filters" class="sm-controls" role="group" aria-label="분류 필터"></div>
+      <div class="sm-search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="tg-map-query" type="search" autocomplete="off" aria-label="기업·품목 검색" placeholder="기업·품목 검색"></div>
+      <div class="sm-meta" id="tg-map-meta" aria-live="polite"></div>
+    </div>
+    <div id="tg-map-content"></div>
+  </div>
+  <dialog id="tg-map-detail" class="sm-dialog" aria-labelledby="tg-map-detail-title">
+    <header class="sm-header"><h3 id="tg-map-detail-title"></h3><form method="dialog"><button class="range-btn" aria-label="닫기">×</button></form></header>
+    <div id="tg-map-detail-body"></div>
+  </dialog>
+</main>
 
     <main id="page-dataCenter" class="page">
       <section class="dc-hero-card market-hero-card">
@@ -3020,7 +3094,7 @@
     const domHtmlCache_ = typeof WeakMap !== 'undefined' ? new WeakMap() : null;
     const chartRenderKeys_ = {};
     const EXPECTED_DASHBOARD_SCHEMA_VERSION = '2026-07-20.1';
-    const LOADED_APP_BUILD_VERSION = "2026-12-15.1";
+    const LOADED_APP_BUILD_VERSION = "2026-12-15.2";
     const APP_DEPLOYMENT_URL = window.location.href;
     const APP_UPDATE_CHECK_INTERVAL_MS = 60 * 1000;
     let latestAppBuildVersion_ = LOADED_APP_BUILD_VERSION;
@@ -4643,21 +4717,16 @@
       draw('optionPayoffHistoryChart', recent, colors);
     }
 
-    function loadSupplyMap_(selection, reload) {
-      const frame = document.getElementById('supplyMapFrame');
-      if (!frame || currentPage !== 'supplyMap') return;
-      const keys = ["semiconductor","petrochem","steel","samsung-robot","hyundai-robot"];
-      const selected = selection || frame.dataset.selected || keys[0];
-      if (!keys.includes(selected)) return;
-      const url = 'https://sejongdata.com/company/map/' + selected;
-      if (!reload && frame.dataset.selected === selected) return;
-      frame.dataset.selected = selected;
-      frame.src = url;
-      document.getElementById('supplyMapOriginal').href = url;
-      document.querySelectorAll('[data-supply-map]').forEach(button => {
-        const active = button.dataset.supplyMap === selected;
-        button.setAttribute('aria-pressed', String(active));
-        button.classList.toggle('active', active);
+    function loadSupplyMap_() {
+      if (currentPage !== 'supplyMap') return;
+      window.TgSupplyMap.open(async function() {
+        const controller = new AbortController();
+        const timer = setTimeout(function() { controller.abort(); }, 12000);
+        try {
+          const response = await fetch('./data/supply-chain-maps.json', {signal:controller.signal});
+          if (!response.ok) throw new Error('Supply chain snapshot unavailable');
+          return await response.json();
+        } finally { clearTimeout(timer); }
       });
     }
 
@@ -13471,5 +13540,274 @@ document.addEventListener('click',function(event){
 },true);
 </script>
 
+<script>window.TgSupplyMap = (() => {
+  const el = id => document.getElementById('tg-map-' + id);
+  const make = (tag, text, cls) => {
+    const node = document.createElement(tag);
+    if (text != null) node.textContent = text;
+    if (cls) node.className = cls;
+    return node;
+  };
+  const titles = { semiconductor:'SK하이닉스·삼성전자\n반도체 공급망 지도', petrochem:'원유에서 플라스틱까지\n석유화학·정유 공급망', steel:'철광석·고철에서 강판까지\n철강 공급망', 'samsung-robot':'삼성전자\n휴머노이드 로봇 공급망', 'hyundai-robot':'현대차 아틀라스\n휴머노이드 로봇 공급망' };
+  const type = { SK:'SK하이닉스', SS:'삼성전자', core:'그룹 계열', conf:'거래 확인', deal:'거래·수주', dev:'개발·수주', cand:'후보', bf:'고로', both:'고로·전기로', eaf:'전기로', scrap:'철스크랩', trade:'수입·운송', sub:'부원료', proc:'가공', dist:'유통' };
+  const role = { make:'생산·공급', use:'사용·조달', sell:'판매', buy:'매입' };
+  let maps, pending, map, filter='', term='', part='', selectedUnit='';
+
+  function button(name, action, active=false) {
+    const b = make('button', name, 'range-btn' + (active ? ' active' : ''));
+    b.type='button';
+    b.setAttribute('aria-pressed', String(active));
+    b.addEventListener('click', action);
+    return b;
+  }
+  function band(title) {
+    const section = make('section',null,'sm-band');
+    section.append(make('h3',title));
+    return section;
+  }
+  function group(items, key) {
+    const groups = new Map();
+    for (const row of items) {
+      const k = key(row);
+      if (!groups.has(k)) groups.set(k,[]);
+      groups.get(k).push(row);
+    }
+    return groups;
+  }
+  function table(head, rows) {
+    const wrap = make('div',null,'sm-scroll');
+    const t = make('table');
+    const h = t.createTHead().insertRow();
+    head.forEach(s => { const th=make('th',s); th.scope='col'; h.append(th); });
+    const body = t.createTBody();
+    for (const values of rows) {
+      const tr = body.insertRow();
+      values.forEach(v => { tr.insertCell().textContent=v; });
+    }
+    wrap.append(t);
+    return wrap;
+  }
+  function stage(u) {
+    if (map.key==='petrochem' && ['합성수지','합성고무','섬유','기타'].includes(u.group)) return '최종 소재';
+    if (map.key==='steel' && u.id==='trade') return '원료';
+    return u.group==='외주'?'외주·설계':u.group;
+  }
+  function unitsOf(c) { return c.units.map(([id]) => map.units.find(u => u.id===id)).filter(Boolean); }
+  function hasSearch(...fields) { return !term || fields.join(' ').normalize('NFKC').toLowerCase().includes(term); }
+  function match(c) {
+    if (map.kind==='chip' && filter) {
+      if (filter==='both' && c.customers.length!==2) return false;
+      if (filter==='one' && c.customers.length!==1) return false;
+      if (['SK','SS'].includes(filter) && !c.customers.includes(filter)) return false;
+    }
+    return hasSearch(c.name,c.code,c.role,c.relations.map(x=>x[0]).join(' '),unitsOf(c).map(u=>`${u.group} ${u.label} ${u.item}`).join(' '));
+  }
+  function detail(c, unit) {
+    el('detail-title').textContent = c.name + (c.code ? ` · ${c.code}` : '');
+    const body=el('detail-body');
+    body.replaceChildren();
+    if (c.role) body.append(make('p',c.role));
+    if (c.customers.length) body.append(make('p',c.customers.map(k=>type[k] || k).join(' · ')));
+    if (c.units.length) body.append(table(['공정·제품·부위','관계'], c.units.map(([id,r])=>[map.units.find(u=>u.id===id)?.label || id,role[r] || '—'])));
+    if (c.relations.length) body.append(table(['연결 기업','관계'],c.relations.map(([name,r])=>[name,role[r] || r])));
+    c.sources.forEach((url,i)=>{
+      const a=make('a',`근거 ${i+1} ↗`); a.href=url; a.target='_blank'; a.rel='noopener noreferrer';
+      const p=make('p');p.append(a);body.append(p);
+    });
+    const a=make('a','지도에서 근거 확인 ↗');a.href=map.source;a.target='_blank';a.rel='noopener noreferrer';
+    const p=make('p');p.append(a);body.append(p);
+    if (!el('detail').open) el('detail').showModal();
+  }
+  function cards(companies, unit) {
+    const grid=make('div',null,'sm-grid');
+    companies.forEach(c=>{
+      const b=make('button',null,'sm-company'); b.type='button';
+      b.append(make('strong',c.name));
+      const label = c.customers.map(k=>type[k] || k).join(' · ') || [type[c.type],role[c.units.find(([u])=>u===unit?.id)?.[1]],c.listed===false?'비상장':''].filter(Boolean).join(' · ');
+      if (label) { const s=make('span',label,'sm-tag');s.dataset.type=c.type;b.append(s); }
+      if (c.role || c.code) b.append(make('small',c.role || c.code));
+      b.addEventListener('click',()=>detail(c,unit)); grid.append(b);
+    });
+    return grid;
+  }
+  function byUnit(rows, id) { return rows.filter(c=>c.units.some(([u])=>u===id)); }
+  function overview() {
+    const area=el('overview');area.replaceChildren();
+    const count=map.companies.length;
+    if (map.kind==='chip') {
+      const common=map.companies.filter(c=>c.customers.includes('SK') && c.customers.includes('SS')).length;
+      const series=[['양쪽 공통',common,'#86b9f6'],['삼성전자만',map.companies.filter(c=>c.customers.join()==='SS').length,'#4f86dc'],['SK하이닉스만',map.companies.filter(c=>c.customers.join()==='SK').length,'#7d8aaf']];
+      el('headline').textContent=`공급사 ${count}곳 · 두 고객사 공통 ${common}곳`;
+      const meter=make('div',null,'sm-meter'), legend=make('div',null,'sm-legend');
+      meter.setAttribute('aria-hidden','true');
+      for (const [name,value,color] of series) {
+        const mark=make('span',null,'sm-swatch'); mark.style.setProperty('--tone',color);mark.style.setProperty('--weight',String(value));meter.append(mark);
+        const key=make('span',`${name} ${value}`);key.style.setProperty('--tone',color);legend.append(key);
+      }
+      area.append(meter,legend);
+    } else if (map.kind==='flow') {
+      const groups=[...group(map.units,stage)];
+      el('headline').textContent=`기업 ${count}곳 · ${groups.length}단계 공급망`;
+      const pipeline=make('div',null,'sm-pipeline');pipeline.style.setProperty('--cols',String(groups.length));
+      groups.forEach(([name,units],i)=>{
+        const n=map.companies.filter(c=>c.units.some(([id])=>units.some(u=>u.id===id))).length;
+        const b=button('',()=>{
+          const item=el('content').querySelector(`[data-group-index="${i}"]`);
+          item?.scrollIntoView({block:'start'});
+        });
+        b.append(make('small',String(i+1)),make('strong',name),make('small',`${n}곳`));pipeline.append(b);
+      });
+      area.append(pipeline);
+    } else {
+      el('headline').textContent=`관련 기업 ${count}곳 · 부품 ${map.units.length}개 분류`;
+      const facts=make('div',null,'sm-facts');
+      const chips=map.key==='samsung-robot' ? [['2027.1','CES 공개 목표'],['19조원','구미 투자 발표'],[`${map.ownership[0][1]}%`,'삼성전자 보유 지분']]
+        : [['2026.1','차세대 아틀라스 공개'],['2027','미국 공장 시험 운영 계획'],['2028','미국 공장 정식 배치 계획']];
+      chips.forEach(([value,label])=>{const card=make('div',null,'sm-fact');card.append(make('strong',value),make('small',label));facts.append(card);});
+      area.append(facts);
+    }
+  }
+  function industrial(root, rows) {
+    const groups=group(map.units,stage);
+    const chips=map.kind==='chip' ? band('공정 한눈에') : null;
+    if (map.key==='steel') {
+      const steel=band('고로 vs 전기로');
+      steel.append(table(['제강 방식','기업'],[['고로',rows.filter(c=>['bf','both'].includes(c.type)).map(c=>c.name).join(' · ')],['전기로',rows.filter(c=>['eaf','both'].includes(c.type)).map(c=>c.name).join(' · ')]]));
+      const scrap=band('철스크랩 수입·조달');
+      scrap.append(cards(byUnit(rows,'scrap'),map.units.find(u=>u.id==='scrap')));root.append(steel,scrap);
+    }
+    let i=0;
+    for (const [title, units] of groups) {
+      const index=i++;
+      const section=chips ? make('div',null,'sm-group') : band(title);
+      if (chips) section.append(make('h4',title));
+      else section.prepend(make('div',`${index+1}단계`,'sm-tag'));
+      section.dataset.groupIndex=String(index);
+      const tree=make('div',null,'sm-tree');
+      for (const u of units) {
+        const companies=byUnit(rows,u.id);
+        if (term && !companies.length && !hasSearch(u.label,u.item)) continue;
+        if (filter && !companies.length) continue;
+        const d=make('details',null,'sm-row');
+        d.open=!!term || u.id===selectedUnit;
+        d.addEventListener('toggle',()=>{ if (!term && d.open) selectedUnit=u.id; });
+        const summary=make('summary');
+        summary.append(make('strong',u.label),make('span',`${companies.length}곳`,'sm-count'));
+        if (!chips && companies.length) summary.append(make('small',companies.slice(0,3).map(c=>c.name).join(' · ') + (companies.length>3?' 외':'')));
+        d.append(summary);
+        const before=map.flow.filter(e=>e[1]===u.id).map(e=>map.units.find(v=>v.id===e[0]).label);
+        const after=map.flow.filter(e=>e[0]===u.id).map(e=>map.units.find(v=>v.id===e[1]).label);
+        if (before.length) d.append(make('p',`상류: ${before.join(' · ')}`,'sm-meta'));
+        if (after.length) d.append(make('p',`하류: ${after.join(' · ')}`,'sm-meta'));
+        if (u.item) d.append(make('p',u.item,'sm-meta'));
+        if (companies.length) d.append(cards(companies,u));
+        tree.append(d);
+      }
+      if (tree.childElementCount) {
+        section.append(tree);
+        (chips || root).append(section);
+      }
+    }
+    if (map.kind==='chip') {
+      root.append(chips);
+      const section=band('공정별 고객사 비교');
+      section.append(table(['공정','SK하이닉스','삼성전자','공통'],map.units.map(u=>{
+        const list=byUnit(rows,u.id);
+        return [u.label,list.filter(c=>c.customers.includes('SK')).length,list.filter(c=>c.customers.includes('SS')).length,list.filter(c=>c.customers.length===2).length];
+      })));
+      root.append(section);
+    }
+    if (map.spreads.length) {
+      const section=band('제품 스프레드'); section.append(table(['스프레드','계산 방식'],map.spreads));root.append(section);
+    }
+  }
+  function robot(root, rows) {
+    const section=band(map.key==='hyundai-robot'?'아틀라스 부품 해부도':'휴머노이드 부품 해부도');
+    const figure=make('div',null,'sm-robot');
+    const ns='http://www.w3.org/2000/svg';
+    const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 180 215');svg.setAttribute('aria-hidden','true');
+    const outline=document.createElementNS(ns,'path');
+    outline.setAttribute('d','M90 23c14 0 25 9 25 22v7c0 13-11 23-25 23S65 65 65 52v-7c0-13 11-22 25-22z M83 75h14v7H83z M64 87q26-13 52 0l-4 70H68z M69 159h42l-6 17H75z M53 91l10 3-7 31-11 24-12-4 8-24z M117 94l10-3 12 30 8 24-12 4-11-24z M33 150l13 3-3 18-14-4z M134 153l13-3 4 17-14 4z M76 180h11l-2 31H70z M93 180h11l6 31H95z');
+    outline.setAttribute('fill','#263850');outline.setAttribute('stroke','currentColor');outline.setAttribute('stroke-width','2');
+    const visor=document.createElementNS(ns,'path');visor.setAttribute('d','M73 48q17 5 34 0');visor.setAttribute('stroke','#9bd7ff');visor.setAttribute('stroke-width','5');visor.setAttribute('stroke-linecap','round');
+    svg.append(outline,visor);figure.append(svg);
+    const places=[[50,15],[62,26],[50,50],[32,39],[25,72],[55,79]];
+    const parts=make('div',null,'sm-controls sm-parts');
+    map.units.forEach((u,i)=>{
+      const select=()=>{part=u.id;render();el('content').querySelector(`[data-part="${u.id}"]`)?.focus({preventScroll:true});};
+      const b=button(String(i+1),select,part===u.id);
+      b.setAttribute('aria-label',u.label);
+      b.style.left=`${places[i][0]}%`;b.style.top=`${places[i][1]}%`;b.dataset.part=u.id;
+      figure.append(b);
+      parts.append(button(`${i+1} ${u.label}`,select,part===u.id));
+    });
+    section.append(figure,parts);
+    const u=map.units.find(x=>x.id===part);
+    if (u) {
+      section.append(make('h4',`${u.label} · ${u.item}`));
+      if (u.outside.length) section.append(make('p',u.outside.join(' · '),'sm-meta'));
+      const matched=byUnit(rows,u.id);
+      section.append(matched.length?cards(matched,u):make('p','해당 조건의 국내 기업이 없습니다.','sm-meta'));
+    }
+    root.append(section);
+    const owners=band(map.key==='hyundai-robot'?'보스턴다이나믹스 지분':'레인보우로보틱스 지분');
+    owners.append(table(['주주','지분율'],map.ownership.map(([name,pct])=>[name,typeof pct==='number'?`${pct}%`:'—'])));
+    const all=band('밸류체인 전체'); all.append(cards(rows));
+    const dates=band('일정');
+    dates.append(table(['시점','일정'],map.events));
+    const a=make('a','원본 일정 보기 ↗');a.href=map.source;a.target='_blank';a.rel='noopener noreferrer';dates.append(a);
+    root.append(owners,all,dates);
+  }
+  function render() {
+    const root=el('content'); root.replaceChildren();
+    const rows=map.companies.filter(match);
+    el('title').textContent=titles[map.key];
+    el('source').href=map.source;
+    el('asof').textContent=`${map.asOf} 기준`;
+    el('meta').textContent=`${map.asOf} 기준 · ${rows.length}/${map.companies.length}개 기업`;
+    if (term && !rows.length && !map.units.some(u=>hasSearch(u.label,u.item))) {
+      root.append(make('p','검색 조건에 맞는 기업·품목이 없습니다.','sm-meta'));return;
+    }
+    if (map.kind==='robot') robot(root,rows); else industrial(root,rows);
+  }
+  function choose(key) {
+    map=maps.find(m=>m.key===key);
+    filter='';term='';selectedUnit=map.key==='petrochem'?'eth':map.key==='steel'?'eaf':map.units[0].id;part='joint';
+    el('query').value='';
+    el('query').placeholder=map.kind==='robot'?'기업·부위 검색':'기업·품목 검색';
+    for (const b of el('nav').children) {const on=b.dataset.map===key;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));}
+    drawFilters();overview();render();
+  }
+  function drawFilters() {
+    const container=el('filters');container.replaceChildren();
+    if (map.kind!=='chip') return;
+    for (const [id,label] of [['','전체'],['SK','SK하이닉스'],['SS','삼성전자'],['both','양쪽 공통'],['one','한쪽만']]) {
+      const b=button(label,()=>{
+        filter=id;
+        for (const item of container.children) {const on=item===b;item.classList.toggle('active',on);item.setAttribute('aria-pressed',String(on));}
+        render();
+      },filter===id);
+      container.append(b);
+    }
+  }
+  function mount(data) {
+    if (!Array.isArray(data) || data.length !== 5 || data.some(item=>!Array.isArray(item.companies) || !Array.isArray(item.units))) throw new Error('Invalid supply map');
+    maps=data;
+    for (const m of maps) {const b=button(m.label,()=>choose(m.key)); b.dataset.map=m.key; el('nav').append(b);}
+    el('query').addEventListener('input',e=>{term=e.target.value.trim().normalize('NFKC').toLowerCase();render();});
+    choose(maps[0].key);
+  }
+  function open(load) {
+    if (maps || pending) return;
+    if (!load) { mount(JSON.parse(el('data').textContent));return; }
+    el('meta').textContent='공급망지도 불러오는 중';
+    pending=Promise.resolve().then(load).then(mount).catch(()=>{
+      el('meta').textContent='공급망지도를 불러오지 못했습니다.';
+      el('content').replaceChildren(button('다시 시도',()=>open(load)));
+    }).finally(()=>{pending=null;});
+  }
+  return {open};
+})();
+</script>
 </body>
 </html>
