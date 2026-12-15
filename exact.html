@@ -1529,7 +1529,7 @@
 
 <style id="tg-export-status-cards-v4">#page-exportStats .export-status-card{--export-tone:#73b7ff;--export-tone-rgb:115, 183, 255;border-top-color:rgba(var(--export-tone-rgb), .52)!important;background:linear-gradient(180deg, rgba(var(--export-tone-rgb), .075) 0, rgba(var(--export-tone-rgb), .018) 58px, transparent 112px), linear-gradient(180deg, #121e2e, #0b1421)!important;min-width:0!important;position:relative!important;box-shadow:0 12px 24px #0000002e,inset 0 1px #ffffff0e!important}#page-exportStats .export-status-card:before{content:"";z-index:2;background:linear-gradient(90deg, transparent, var(--export-tone) 18%, var(--export-tone) 82%, transparent);height:2px;box-shadow:0 0 12px rgba(var(--export-tone-rgb), .38);pointer-events:none;border-radius:0 0 999px 999px;position:absolute;top:0;left:12px;right:12px}#page-exportStats .tone-base{--export-tone:#9d8cff;--export-tone-rgb:157,140,255}#page-exportStats .tone-accelerating{--export-tone:#36d7b7;--export-tone-rgb:54,215,183}#page-exportStats .tone-weak{--export-tone:#ff6681;--export-tone-rgb:255,102,129}#page-exportStats .tone-slowing{--export-tone:#f7bd45;--export-tone-rgb:247,189,69}#page-exportStats .tone-recovering{--export-tone:#61adff;--export-tone-rgb:97,173,255}#page-exportStats .export-status-title{color:#eef5fc!important;min-width:0!important;text-shadow:none!important}#page-exportStats .export-status-title>span{text-overflow:ellipsis!important;white-space:nowrap!important;min-width:0!important;overflow:hidden!important}#page-exportStats .export-status-title>em{border-color:rgba(var(--export-tone-rgb), .28)!important;background:rgba(var(--export-tone-rgb), .12)!important;color:var(--export-tone)!important;flex:none!important;box-shadow:inset 0 1px #ffffff0e!important}#page-exportStats .export-status-chip-list{min-width:0!important;overflow-x:hidden!important}#page-exportStats .export-status-chip{box-sizing:border-box!important;background:linear-gradient(#182537f5,#101a29f5)!important;border-color:#7e9dc12e!important;align-items:center!important;min-width:0!important;max-width:100%!important;height:auto!important;min-height:44px!important;overflow:hidden!important}#page-exportStats .export-status-chip:hover,#page-exportStats .export-status-chip:focus-visible{border-color:rgba(var(--export-tone-rgb), .5)!important;background:linear-gradient(180deg, rgba(var(--export-tone-rgb), .12), #101a29f5)!important}#page-exportStats .export-status-chip.active{border-color:rgba(var(--export-tone-rgb), .68)!important;box-shadow:0 0 0 2px rgba(var(--export-tone-rgb), .1), inset 0 1px 0 #ffffff0e!important}#page-exportStats .export-status-item{flex:1 1 0!important;min-width:0!important;max-width:100%!important;overflow:hidden!important}#page-exportStats .export-status-item>strong,#page-exportStats .export-status-company{box-sizing:border-box!important;text-overflow:ellipsis!important;white-space:nowrap!important;width:100%!important;min-width:0!important;max-width:100%!important;display:block!important;overflow:hidden!important}#page-exportStats .export-status-item>strong{color:#f4f8fc!important;font-size:12px!important;line-height:1.2!important}#page-exportStats .export-status-company{color:#91a4ba!important;font-size:9px!important;line-height:1.2!important}#page-exportStats .export-status-numbers{flex:none!important;min-width:0!important;max-width:42%!important;overflow:hidden!important}#page-exportStats .export-status-numbers>b,#page-exportStats .export-status-numbers>small{text-overflow:ellipsis!important;white-space:nowrap!important;max-width:100%!important;display:block!important;overflow:hidden!important}</style>
 
-<script>window.TG_EXACT_BUILD_VERSION="2026-12-14.4";</script>
+<script>window.TG_EXACT_BUILD_VERSION="2026-12-15.1";</script>
   <script type="module" crossorigin src="/tg-index-webapp/assets/exact-DSytui7y.js"></script>
 </head>
 
@@ -1582,7 +1582,7 @@
       <button class="tab" id="tab-schedule" onclick="switchPage('schedule')"><span class="tab-pill-label">일정</span></button>
       <button class="tab" id="tab-report" onclick="switchPage('report')"><span class="tab-pill-label">리포트</span></button>
       <button class="tab" id="tab-blog" onclick="switchPage('blog')"><span class="tab-pill-label">블로그</span></button>
-      <button class="tab" id="tab-disclosure" onclick="switchPage('disclosure')"><span class="tab-pill-label">주요공시</span></button>
+      <button class="tab" id="tab-supplyMap" onclick="switchPage('supplyMap')"><span class="tab-pill-label">공급망지도</span></button>
       <button class="tab" id="tab-dataCenter" onclick="switchPage('dataCenter')"><span class="tab-pill-label">데이터센터</span></button>
       <button class="tab" id="tab-indicatorLab" onclick="switchPage('indicatorLab')"><span class="tab-pill-label">지표개발</span></button>
       <button class="tab" id="tab-supplyOscillator" onclick="switchPage('supplyOscillator')"><span class="tab-pill-label">국내 수급오실레이터</span></button>
@@ -2236,32 +2236,24 @@
     </main>
 
 
-    <main id="page-disclosure" class="page">
-      <section class="market-hero-card">
-        <div class="market-hero-header">
-          <div>
-            <div class="section-eyebrow">DART DISCLOSURE</div>
-            <h2>주요공시</h2>
-            <p>리포트_DB 종목 중 주가나 수주 흐름에 영향을 줄 수 있는 주요 공시만 자동 분류합니다.</p>
-          </div>
-          <div class="market-date" id="disclosureTotalBadge">-</div>
-        </div>
-
-        <div class="report-simple-toolbar">
-          <button class="report-filter-chip active" id="disclosureFilterAll" data-stock="전체" onclick="selectDisclosureStock('전체')">전체</button>
-          <div id="disclosureStockFilters" class="report-filter-list"></div>
-        </div>
-
-        <button id="disclosureSearchInput" class="report-simple-search report-search-launch" type="button" data-placeholder="종목명, 공시제목, 영향분류, 키워드 검색" onclick="openContentSearchModal_('disclosure')">종목명, 공시제목, 영향분류, 키워드 검색</button>
-
-        <div class="major-disclosure-toolbar">
-          <span id="disclosureUpdatedText">최신 조회: -</span>
-        </div>
-
-        <div class="market-comment-box" id="majorDisclosureListBox">
-          주요공시 데이터를 불러오는 중입니다.
-        </div>
-      </section>
+    <main id="page-supplyMap" class="page">
+      <style>
+        .supply-map-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+        .supply-map-head h2{margin:0;font-size:20px}
+        .supply-map-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+        .supply-map-actions .range-btn{min-height:34px;padding:6px 12px;min-width:0;white-space:normal}
+        .supply-map-open{display:inline-flex;align-items:center;min-height:34px;color:#bfdbfe;white-space:nowrap}
+        .supply-map-frame{display:block;width:100%;height:clamp(500px,78dvh,950px);border:1px solid rgba(148,163,184,.28);border-radius:8px;background:#101827}
+      </style>
+      <div class="supply-map-head"><h2>공급망지도</h2><a class="supply-map-open" id="supplyMapOriginal" href="https://sejongdata.com/company/map/semiconductor" target="_blank" rel="noopener noreferrer">세종데이터 원본 열기 ↗</a></div>
+      <div class="supply-map-actions" role="group" aria-label="공급망 지도 선택">
+        <button type="button" class="range-btn active" data-supply-map="semiconductor" aria-pressed="true" onclick="loadSupplyMap_('semiconductor')">반도체</button>
+        <button type="button" class="range-btn" data-supply-map="petrochem" aria-pressed="false" onclick="loadSupplyMap_('petrochem')">석유화학·정유</button>
+        <button type="button" class="range-btn" data-supply-map="steel" aria-pressed="false" onclick="loadSupplyMap_('steel')">철강</button>
+        <button type="button" class="range-btn" data-supply-map="samsung-robot" aria-pressed="false" onclick="loadSupplyMap_('samsung-robot')">삼성 로봇</button>
+        <button type="button" class="range-btn" data-supply-map="hyundai-robot" aria-pressed="false" onclick="loadSupplyMap_('hyundai-robot')">현대차 아틀라스</button>
+      </div>
+      <iframe class="supply-map-frame" id="supplyMapFrame" title="세종데이터 공급망지도" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe>
     </main>
 
     <main id="page-dataCenter" class="page">
@@ -3028,7 +3020,7 @@
     const domHtmlCache_ = typeof WeakMap !== 'undefined' ? new WeakMap() : null;
     const chartRenderKeys_ = {};
     const EXPECTED_DASHBOARD_SCHEMA_VERSION = '2026-07-20.1';
-    const LOADED_APP_BUILD_VERSION = "2026-12-14.4";
+    const LOADED_APP_BUILD_VERSION = "2026-12-15.1";
     const APP_DEPLOYMENT_URL = window.location.href;
     const APP_UPDATE_CHECK_INTERVAL_MS = 60 * 1000;
     let latestAppBuildVersion_ = LOADED_APP_BUILD_VERSION;
@@ -3061,7 +3053,6 @@
       schedule: ['schedule'],
       report: ['report'],
       blog: ['blogFeed'],
-      disclosure: ['majorDisclosure'],
       dataCenter: ['dataCenter'],
       indicatorLab: ['indicatorLab', 'sentimentInflation'],
       fgOscillator: ['fgOscillator']
@@ -4081,7 +4072,7 @@
           { key: 'sentimentInflation', run: function() { if (!fullInflationData.length && !fullExpectedInflationData.length && !fullFearGreedData.length) loadSentimentInflationData(); } },
           { key: 'commodity', run: function() { if (!fullLithiumData.length) loadCommodityData(); } },
           { key: 'report', run: function() { if (!reportRows.length) loadReportData(); } },
-          { key: 'majorDisclosure', run: function() { if (!disclosureRows.length) loadMajorDisclosureData(); } },
+
           { key: 'exportStats', run: function() { if (!exportStatsData) loadExportStatsData(); } }
         ]);
       }
@@ -4092,7 +4083,7 @@
         { key: 'commodity', run: function() { if (!fullLithiumData.length) loadCommodityData(); } },
         { key: 'sentimentInflation', run: function() { if (!fullInflationData.length && !fullExpectedInflationData.length && !fullFearGreedData.length) loadSentimentInflationData(); } },
         { key: 'report', run: function() { if (!reportRows.length) loadReportData(); } },
-        { key: 'majorDisclosure', run: function() { if (!disclosureRows.length) loadMajorDisclosureData(); } },
+
         { key: 'blogFeed', run: function() { if (!blogFeedData) loadBlogFeedData(false); } }
       ]);
     }
@@ -4136,7 +4127,6 @@
       if (key === 'schedule') loadScheduleData();
       if (key === 'report') loadReportData();
       if (key === 'blogFeed') loadBlogFeedData(!!isQueuedReload);
-      if (key === 'majorDisclosure') loadMajorDisclosureData(true);
       if (key === 'dataCenter') loadDataCenterMonitorData();
       if (key === 'indicatorLab') loadIndicatorLabData();
       if (key === 'fgOscillator') loadFgOscillatorData();
@@ -4295,7 +4285,7 @@
     }
 
     function getPageLabel(page) {
-      const map = { liquidity: '유동성', macro: '매크로', economic: '경기', exportStats: '수출데이터', commodity: '원자재', korea: '한국시장', inflation: '물가·금리', schedule: '일정', report: '리포트', blog: '블로그', disclosure: '주요공시', dataCenter: '데이터센터', indicatorLab: '지표개발', supplyOscillator: '국내 수급오실레이터', fgOscillator: 'F&G Oscillator', target: '타점' };
+      const map = { liquidity: '유동성', macro: '매크로', economic: '경기', exportStats: '수출데이터', commodity: '원자재', korea: '한국시장', inflation: '물가·금리', schedule: '일정', report: '리포트', blog: '블로그', supplyMap: '공급망지도', dataCenter: '데이터센터', indicatorLab: '지표개발', supplyOscillator: '국내 수급오실레이터', fgOscillator: 'F&G Oscillator', target: '타점' };
       return map[page] || page || '-';
     }
 
@@ -4653,6 +4643,24 @@
       draw('optionPayoffHistoryChart', recent, colors);
     }
 
+    function loadSupplyMap_(selection, reload) {
+      const frame = document.getElementById('supplyMapFrame');
+      if (!frame || currentPage !== 'supplyMap') return;
+      const keys = ["semiconductor","petrochem","steel","samsung-robot","hyundai-robot"];
+      const selected = selection || frame.dataset.selected || keys[0];
+      if (!keys.includes(selected)) return;
+      const url = 'https://sejongdata.com/company/map/' + selected;
+      if (!reload && frame.dataset.selected === selected) return;
+      frame.dataset.selected = selected;
+      frame.src = url;
+      document.getElementById('supplyMapOriginal').href = url;
+      document.querySelectorAll('[data-supply-map]').forEach(button => {
+        const active = button.dataset.supplyMap === selected;
+        button.setAttribute('aria-pressed', String(active));
+        button.classList.toggle('active', active);
+      });
+    }
+
     function switchPage(pageName) {
       if (pageName !== 'dataCenter') closeDataCenterDetail();
       rememberCurrentPageScroll_();
@@ -4734,10 +4742,7 @@
         else renderBlogFeed();
       }
 
-      if (pageName === 'disclosure') {
-        if (!disclosureRows.length) loadMajorDisclosureData();
-        else renderMajorDisclosureList();
-      }
+      if (pageName === 'supplyMap') loadSupplyMap_();
 
       if (pageName === 'dataCenter') {
         if (!dataCenterMonitorData) loadDataCenterMonitorData();
@@ -4808,7 +4813,7 @@
       if (currentPage === 'schedule') loadScheduleData();
       if (currentPage === 'report') loadReportData();
       if (currentPage === 'blog') loadBlogFeedData(true);
-      if (currentPage === 'disclosure') loadMajorDisclosureData();
+      if (currentPage === 'supplyMap') loadSupplyMap_(null, true);
       if (currentPage === 'dataCenter') loadDataCenterMonitorData();
       if (currentPage === 'indicatorLab') {
         loadIndicatorLabData();
