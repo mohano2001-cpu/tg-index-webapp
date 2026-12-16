@@ -1529,7 +1529,7 @@
 
 <style id="tg-export-status-cards-v4">#page-exportStats .export-status-card{--export-tone:#73b7ff;--export-tone-rgb:115, 183, 255;border-top-color:rgba(var(--export-tone-rgb), .52)!important;background:linear-gradient(180deg, rgba(var(--export-tone-rgb), .075) 0, rgba(var(--export-tone-rgb), .018) 58px, transparent 112px), linear-gradient(180deg, #121e2e, #0b1421)!important;min-width:0!important;position:relative!important;box-shadow:0 12px 24px #0000002e,inset 0 1px #ffffff0e!important}#page-exportStats .export-status-card:before{content:"";z-index:2;background:linear-gradient(90deg, transparent, var(--export-tone) 18%, var(--export-tone) 82%, transparent);height:2px;box-shadow:0 0 12px rgba(var(--export-tone-rgb), .38);pointer-events:none;border-radius:0 0 999px 999px;position:absolute;top:0;left:12px;right:12px}#page-exportStats .tone-base{--export-tone:#9d8cff;--export-tone-rgb:157,140,255}#page-exportStats .tone-accelerating{--export-tone:#36d7b7;--export-tone-rgb:54,215,183}#page-exportStats .tone-weak{--export-tone:#ff6681;--export-tone-rgb:255,102,129}#page-exportStats .tone-slowing{--export-tone:#f7bd45;--export-tone-rgb:247,189,69}#page-exportStats .tone-recovering{--export-tone:#61adff;--export-tone-rgb:97,173,255}#page-exportStats .export-status-title{color:#eef5fc!important;min-width:0!important;text-shadow:none!important}#page-exportStats .export-status-title>span{text-overflow:ellipsis!important;white-space:nowrap!important;min-width:0!important;overflow:hidden!important}#page-exportStats .export-status-title>em{border-color:rgba(var(--export-tone-rgb), .28)!important;background:rgba(var(--export-tone-rgb), .12)!important;color:var(--export-tone)!important;flex:none!important;box-shadow:inset 0 1px #ffffff0e!important}#page-exportStats .export-status-chip-list{min-width:0!important;overflow-x:hidden!important}#page-exportStats .export-status-chip{box-sizing:border-box!important;background:linear-gradient(#182537f5,#101a29f5)!important;border-color:#7e9dc12e!important;align-items:center!important;min-width:0!important;max-width:100%!important;height:auto!important;min-height:44px!important;overflow:hidden!important}#page-exportStats .export-status-chip:hover,#page-exportStats .export-status-chip:focus-visible{border-color:rgba(var(--export-tone-rgb), .5)!important;background:linear-gradient(180deg, rgba(var(--export-tone-rgb), .12), #101a29f5)!important}#page-exportStats .export-status-chip.active{border-color:rgba(var(--export-tone-rgb), .68)!important;box-shadow:0 0 0 2px rgba(var(--export-tone-rgb), .1), inset 0 1px 0 #ffffff0e!important}#page-exportStats .export-status-item{flex:1 1 0!important;min-width:0!important;max-width:100%!important;overflow:hidden!important}#page-exportStats .export-status-item>strong,#page-exportStats .export-status-company{box-sizing:border-box!important;text-overflow:ellipsis!important;white-space:nowrap!important;width:100%!important;min-width:0!important;max-width:100%!important;display:block!important;overflow:hidden!important}#page-exportStats .export-status-item>strong{color:#f4f8fc!important;font-size:12px!important;line-height:1.2!important}#page-exportStats .export-status-company{color:#91a4ba!important;font-size:9px!important;line-height:1.2!important}#page-exportStats .export-status-numbers{flex:none!important;min-width:0!important;max-width:42%!important;overflow:hidden!important}#page-exportStats .export-status-numbers>b,#page-exportStats .export-status-numbers>small{text-overflow:ellipsis!important;white-space:nowrap!important;max-width:100%!important;display:block!important;overflow:hidden!important}</style>
 
-<script>window.TG_EXACT_BUILD_VERSION="2026-12-16.5";</script>
+<script>window.TG_EXACT_BUILD_VERSION="2026-12-16.6";</script>
   <script type="module" crossorigin src="/tg-index-webapp/assets/exact-DSytui7y.js"></script>
 </head>
 
@@ -1673,43 +1673,6 @@
     </main>
 
     <main id="page-economic" class="page">
-      <section class="cards">
-        <div class="card"><div class="card-title">OECD 미국 CLI YoY</div><div class="card-value" id="usCliYoyValue">-</div><div class="card-change" id="usCliYoyChange">-</div><div class="card-date" id="usCliYoyDate">-</div></div>
-        <div class="card"><div class="card-title">OECD 한국 CLI YoY</div><div class="card-value" id="krCliYoyValue">-</div><div class="card-change" id="krCliYoyChange">-</div><div class="card-date" id="krCliYoyDate">-</div></div>
-        <div class="card"><div class="card-title">한국 수출 YoY</div><div class="card-value" id="exportYoyValue">-</div><div class="card-change" id="exportYoyChange">-</div><div class="card-date" id="exportYoyDate">-</div></div>
-        <div class="card"><div class="card-title">GSCPI</div><div class="card-value" id="gscpiValue">-</div><div class="card-change" id="gscpiChange">-</div><div class="card-date" id="gscpiDate">-</div></div>
-        <div class="card"><div class="card-title">BDI</div><div class="card-value" id="bdiValue">-</div><div class="card-change" id="bdiChange">-</div><div class="card-date" id="bdiDate">-</div></div>
-        <div class="card"><div class="card-title">SCFI</div><div class="card-value" id="scfiValue">-</div><div class="card-change" id="scfiChange">-</div><div class="card-date" id="scfiDate">-</div></div>
-        <div class="card"><div class="card-title">빅테크 CAPEX YoY</div><div class="card-value" id="bigtechTotalYoyValue">-</div><div class="card-change" id="bigtechTotalYoyChange">-</div><div class="card-date" id="bigtechTotalYoyDate">-</div></div>
-        <div class="card"><div class="card-title">빅테크 CAPEX 합산</div><div class="card-value" id="bigtechTotalCapexValue">-</div><div class="card-change" id="bigtechTotalCapexChange">-</div><div class="card-date" id="bigtechTotalCapexDate">-</div></div>
-      </section>
-      <section class="range-box range-box-5">
-        <button class="range-btn economic active" data-range="365" onclick="setEconomicRange(365)">1년</button>
-        <button class="range-btn economic" data-range="1095" onclick="setEconomicRange(1095)">3년</button>
-        <button class="range-btn economic" data-range="1825" onclick="setEconomicRange(1825)">5년</button>
-        <button class="range-btn economic" data-range="3650" onclick="setEconomicRange(3650)">10년</button>
-        <button class="range-btn economic" data-range="all" onclick="setEconomicRange('all')">전체</button>
-      </section>
-      <section id="usFuelPricesCard" class="chart-card chart-card-clickable" onclick="if(usFuelPricesChart_)openZoomChart('usFuelPrices')">
-  <div class="chart-header"><div><h2>국제유가와 미국 휘발유·경유 가격</h2><p>2025년 12월 평균 = 100 · 주간 · EIA / FRED</p></div></div>
-  <div id="usFuelPricesStatus" role="status">자료 확인 중</div>
-  <button id="usFuelPricesRetry" class="range-btn" type="button" hidden onclick="event.stopPropagation();loadUsFuelPrices_()">다시 불러오기</button>
-  <canvas id="usFuelPricesChart"></canvas>
-</section>
-<section id="usInitialClaimsCard" class="chart-card chart-card-clickable" onclick="if(usInitialClaimsChart_)openZoomChart('usInitialClaims')">
-  <div class="chart-header"><div><h2>미국 신규 실업수당 청구건수</h2><p>주간 · 계절조정 · 단위: 건 · 미국 노동부 / FRED</p></div></div>
-  <div id="usInitialClaimsStatus" role="status">자료 확인 중</div>
-  <button id="usInitialClaimsRetry" class="range-btn" type="button" hidden onclick="event.stopPropagation();loadUsInitialClaims_()">다시 불러오기</button>
-  <canvas id="usInitialClaimsChart"></canvas>
-</section>
-<section class="chart-card chart-card-clickable" onclick="openZoomChart('cliExport')"><div class="chart-header"><div><h2>OECD CLI + 한국 수출 YoY</h2><p>좌측축: OECD CLI YoY / 우측축: 한국 수출 YoY · 탭하면 확대</p></div></div><canvas id="cliExportChart"></canvas></section>
-      <section class="chart-card chart-card-clickable" onclick="openZoomChart('ismManufacturing')"><div class="chart-header"><div><h2>ISM 제조업 PMI 종합</h2><p>PMI와 세부항목 흐름 · 탭하면 확대</p></div></div><canvas id="ismManufacturingChart"></canvas></section>
-      <section class="chart-card chart-card-clickable" onclick="openZoomChart('ismNewOrdersInventory')"><div class="chart-header"><div><h2>ISM 신규주문 - 재고 스프레드</h2><p>수요가 재고보다 강한지 확인 · 탭하면 확대</p></div></div><canvas id="ismNewOrdersInventoryChart"></canvas></section>
-      <section class="chart-card chart-card-clickable" onclick="openZoomChart('ismPricesNewOrders')"><div class="chart-header"><div><h2>ISM 가격 - 신규주문 스프레드</h2><p>수요 회복인지 비용 압력인지 구분 · 탭하면 확대</p></div></div><canvas id="ismPricesNewOrdersChart"></canvas></section>
-      <section class="chart-card chart-card-clickable" onclick="openZoomChart('gscpi')"><div class="chart-header"><div><h2>GSCPI 공급망압력지수</h2><p>단위: Index · 탭하면 확대</p></div></div><canvas id="gscpiChart"></canvas></section>
-      <section class="chart-card chart-card-clickable" onclick="openZoomChart('freight')"><div class="chart-header"><div><h2>해상운임 지수</h2><p>BDI / SCFI · 탭하면 확대</p></div></div><canvas id="freightChart"></canvas></section>
-      <section class="chart-card chart-card-clickable" onclick="openZoomChart('bigtechCapex')"><div class="chart-header"><div><h2>빅테크 CAPEX YoY</h2><p>AMZN / GOOGL / META / MSFT / ORCL, 기업별 발표 완료 분기 · 단위: % · 탭하면 확대</p></div></div><canvas id="bigtechCapexChart"></canvas></section>
-      <section class="chart-card chart-card-clickable" onclick="openZoomChart('bigtechCapexTotal')"><div class="chart-header"><div><h2>빅테크 CAPEX 합산</h2><p>5개사 집계 완료 분기의 기업별 CAPEX 누적 막대 + 합산 CAPEX YoY · 탭하면 확대</p></div></div><canvas id="bigtechCapexTotalChart"></canvas></section>
 <!-- ai-health-start --><section class="chart-card" id="aih" aria-label="AI 투자 건전성">
 <style>
 #aih{--ah-line:var(--tg-v2-line,#7e9dc13d);--ah-blue:var(--tg-v2-blue,#73b7ff);--ah-gold:var(--tg-v2-yellow,#ffe082);--ah-muted:var(--tg-v2-muted,#a7b6c9);--ah-panel:var(--tg-v2-panel-raised,#121e2e);font-family:inherit;font-size:15px;line-height:1.55;color:var(--tg-v2-text,#f2f6fb);word-break:keep-all;overflow-wrap:anywhere;text-align:left;font-variant-numeric:tabular-nums}
@@ -1901,6 +1864,43 @@ if(box.closest('#page-economic')&&typeof IntersectionObserver!=='undefined'){
 </script>
 </section>
 <!-- ai-health-end -->
+      <section class="cards">
+        <div class="card"><div class="card-title">OECD 미국 CLI YoY</div><div class="card-value" id="usCliYoyValue">-</div><div class="card-change" id="usCliYoyChange">-</div><div class="card-date" id="usCliYoyDate">-</div></div>
+        <div class="card"><div class="card-title">OECD 한국 CLI YoY</div><div class="card-value" id="krCliYoyValue">-</div><div class="card-change" id="krCliYoyChange">-</div><div class="card-date" id="krCliYoyDate">-</div></div>
+        <div class="card"><div class="card-title">한국 수출 YoY</div><div class="card-value" id="exportYoyValue">-</div><div class="card-change" id="exportYoyChange">-</div><div class="card-date" id="exportYoyDate">-</div></div>
+        <div class="card"><div class="card-title">GSCPI</div><div class="card-value" id="gscpiValue">-</div><div class="card-change" id="gscpiChange">-</div><div class="card-date" id="gscpiDate">-</div></div>
+        <div class="card"><div class="card-title">BDI</div><div class="card-value" id="bdiValue">-</div><div class="card-change" id="bdiChange">-</div><div class="card-date" id="bdiDate">-</div></div>
+        <div class="card"><div class="card-title">SCFI</div><div class="card-value" id="scfiValue">-</div><div class="card-change" id="scfiChange">-</div><div class="card-date" id="scfiDate">-</div></div>
+        <div class="card"><div class="card-title">빅테크 CAPEX YoY</div><div class="card-value" id="bigtechTotalYoyValue">-</div><div class="card-change" id="bigtechTotalYoyChange">-</div><div class="card-date" id="bigtechTotalYoyDate">-</div></div>
+        <div class="card"><div class="card-title">빅테크 CAPEX 합산</div><div class="card-value" id="bigtechTotalCapexValue">-</div><div class="card-change" id="bigtechTotalCapexChange">-</div><div class="card-date" id="bigtechTotalCapexDate">-</div></div>
+      </section>
+      <section class="range-box range-box-5">
+        <button class="range-btn economic active" data-range="365" onclick="setEconomicRange(365)">1년</button>
+        <button class="range-btn economic" data-range="1095" onclick="setEconomicRange(1095)">3년</button>
+        <button class="range-btn economic" data-range="1825" onclick="setEconomicRange(1825)">5년</button>
+        <button class="range-btn economic" data-range="3650" onclick="setEconomicRange(3650)">10년</button>
+        <button class="range-btn economic" data-range="all" onclick="setEconomicRange('all')">전체</button>
+      </section>
+      <section id="usFuelPricesCard" class="chart-card chart-card-clickable" onclick="if(usFuelPricesChart_)openZoomChart('usFuelPrices')">
+  <div class="chart-header"><div><h2>국제유가와 미국 휘발유·경유 가격</h2><p>2025년 12월 평균 = 100 · 주간 · EIA / FRED</p></div></div>
+  <div id="usFuelPricesStatus" role="status">자료 확인 중</div>
+  <button id="usFuelPricesRetry" class="range-btn" type="button" hidden onclick="event.stopPropagation();loadUsFuelPrices_()">다시 불러오기</button>
+  <canvas id="usFuelPricesChart"></canvas>
+</section>
+<section id="usInitialClaimsCard" class="chart-card chart-card-clickable" onclick="if(usInitialClaimsChart_)openZoomChart('usInitialClaims')">
+  <div class="chart-header"><div><h2>미국 신규 실업수당 청구건수</h2><p>주간 · 계절조정 · 단위: 건 · 미국 노동부 / FRED</p></div></div>
+  <div id="usInitialClaimsStatus" role="status">자료 확인 중</div>
+  <button id="usInitialClaimsRetry" class="range-btn" type="button" hidden onclick="event.stopPropagation();loadUsInitialClaims_()">다시 불러오기</button>
+  <canvas id="usInitialClaimsChart"></canvas>
+</section>
+<section class="chart-card chart-card-clickable" onclick="openZoomChart('cliExport')"><div class="chart-header"><div><h2>OECD CLI + 한국 수출 YoY</h2><p>좌측축: OECD CLI YoY / 우측축: 한국 수출 YoY · 탭하면 확대</p></div></div><canvas id="cliExportChart"></canvas></section>
+      <section class="chart-card chart-card-clickable" onclick="openZoomChart('ismManufacturing')"><div class="chart-header"><div><h2>ISM 제조업 PMI 종합</h2><p>PMI와 세부항목 흐름 · 탭하면 확대</p></div></div><canvas id="ismManufacturingChart"></canvas></section>
+      <section class="chart-card chart-card-clickable" onclick="openZoomChart('ismNewOrdersInventory')"><div class="chart-header"><div><h2>ISM 신규주문 - 재고 스프레드</h2><p>수요가 재고보다 강한지 확인 · 탭하면 확대</p></div></div><canvas id="ismNewOrdersInventoryChart"></canvas></section>
+      <section class="chart-card chart-card-clickable" onclick="openZoomChart('ismPricesNewOrders')"><div class="chart-header"><div><h2>ISM 가격 - 신규주문 스프레드</h2><p>수요 회복인지 비용 압력인지 구분 · 탭하면 확대</p></div></div><canvas id="ismPricesNewOrdersChart"></canvas></section>
+      <section class="chart-card chart-card-clickable" onclick="openZoomChart('gscpi')"><div class="chart-header"><div><h2>GSCPI 공급망압력지수</h2><p>단위: Index · 탭하면 확대</p></div></div><canvas id="gscpiChart"></canvas></section>
+      <section class="chart-card chart-card-clickable" onclick="openZoomChart('freight')"><div class="chart-header"><div><h2>해상운임 지수</h2><p>BDI / SCFI · 탭하면 확대</p></div></div><canvas id="freightChart"></canvas></section>
+      <section class="chart-card chart-card-clickable" onclick="openZoomChart('bigtechCapex')"><div class="chart-header"><div><h2>빅테크 CAPEX YoY</h2><p>AMZN / GOOGL / META / MSFT / ORCL, 기업별 발표 완료 분기 · 단위: % · 탭하면 확대</p></div></div><canvas id="bigtechCapexChart"></canvas></section>
+      <section class="chart-card chart-card-clickable" onclick="openZoomChart('bigtechCapexTotal')"><div class="chart-header"><div><h2>빅테크 CAPEX 합산</h2><p>5개사 집계 완료 분기의 기업별 CAPEX 누적 막대 + 합산 CAPEX YoY · 탭하면 확대</p></div></div><canvas id="bigtechCapexTotalChart"></canvas></section>
     </main>
 
     <main id="page-commodity" class="page">
@@ -3285,7 +3285,7 @@ if(box.closest('#page-economic')&&typeof IntersectionObserver!=='undefined'){
     const domHtmlCache_ = typeof WeakMap !== 'undefined' ? new WeakMap() : null;
     const chartRenderKeys_ = {};
     const EXPECTED_DASHBOARD_SCHEMA_VERSION = '2026-07-20.1';
-    const LOADED_APP_BUILD_VERSION = "2026-12-16.5";
+    const LOADED_APP_BUILD_VERSION = "2026-12-16.6";
     const APP_DEPLOYMENT_URL = window.location.href;
     const APP_UPDATE_CHECK_INTERVAL_MS = 60 * 1000;
     let latestAppBuildVersion_ = LOADED_APP_BUILD_VERSION;
