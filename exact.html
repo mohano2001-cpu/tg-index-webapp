@@ -1529,7 +1529,7 @@
 
 <style id="tg-export-status-cards-v4">#page-exportStats .export-status-card{--export-tone:#73b7ff;--export-tone-rgb:115, 183, 255;border-top-color:rgba(var(--export-tone-rgb), .52)!important;background:linear-gradient(180deg, rgba(var(--export-tone-rgb), .075) 0, rgba(var(--export-tone-rgb), .018) 58px, transparent 112px), linear-gradient(180deg, #121e2e, #0b1421)!important;min-width:0!important;position:relative!important;box-shadow:0 12px 24px #0000002e,inset 0 1px #ffffff0e!important}#page-exportStats .export-status-card:before{content:"";z-index:2;background:linear-gradient(90deg, transparent, var(--export-tone) 18%, var(--export-tone) 82%, transparent);height:2px;box-shadow:0 0 12px rgba(var(--export-tone-rgb), .38);pointer-events:none;border-radius:0 0 999px 999px;position:absolute;top:0;left:12px;right:12px}#page-exportStats .tone-base{--export-tone:#9d8cff;--export-tone-rgb:157,140,255}#page-exportStats .tone-accelerating{--export-tone:#36d7b7;--export-tone-rgb:54,215,183}#page-exportStats .tone-weak{--export-tone:#ff6681;--export-tone-rgb:255,102,129}#page-exportStats .tone-slowing{--export-tone:#f7bd45;--export-tone-rgb:247,189,69}#page-exportStats .tone-recovering{--export-tone:#61adff;--export-tone-rgb:97,173,255}#page-exportStats .export-status-title{color:#eef5fc!important;min-width:0!important;text-shadow:none!important}#page-exportStats .export-status-title>span{text-overflow:ellipsis!important;white-space:nowrap!important;min-width:0!important;overflow:hidden!important}#page-exportStats .export-status-title>em{border-color:rgba(var(--export-tone-rgb), .28)!important;background:rgba(var(--export-tone-rgb), .12)!important;color:var(--export-tone)!important;flex:none!important;box-shadow:inset 0 1px #ffffff0e!important}#page-exportStats .export-status-chip-list{min-width:0!important;overflow-x:hidden!important}#page-exportStats .export-status-chip{box-sizing:border-box!important;background:linear-gradient(#182537f5,#101a29f5)!important;border-color:#7e9dc12e!important;align-items:center!important;min-width:0!important;max-width:100%!important;height:auto!important;min-height:44px!important;overflow:hidden!important}#page-exportStats .export-status-chip:hover,#page-exportStats .export-status-chip:focus-visible{border-color:rgba(var(--export-tone-rgb), .5)!important;background:linear-gradient(180deg, rgba(var(--export-tone-rgb), .12), #101a29f5)!important}#page-exportStats .export-status-chip.active{border-color:rgba(var(--export-tone-rgb), .68)!important;box-shadow:0 0 0 2px rgba(var(--export-tone-rgb), .1), inset 0 1px 0 #ffffff0e!important}#page-exportStats .export-status-item{flex:1 1 0!important;min-width:0!important;max-width:100%!important;overflow:hidden!important}#page-exportStats .export-status-item>strong,#page-exportStats .export-status-company{box-sizing:border-box!important;text-overflow:ellipsis!important;white-space:nowrap!important;width:100%!important;min-width:0!important;max-width:100%!important;display:block!important;overflow:hidden!important}#page-exportStats .export-status-item>strong{color:#f4f8fc!important;font-size:12px!important;line-height:1.2!important}#page-exportStats .export-status-company{color:#91a4ba!important;font-size:9px!important;line-height:1.2!important}#page-exportStats .export-status-numbers{flex:none!important;min-width:0!important;max-width:42%!important;overflow:hidden!important}#page-exportStats .export-status-numbers>b,#page-exportStats .export-status-numbers>small{text-overflow:ellipsis!important;white-space:nowrap!important;max-width:100%!important;display:block!important;overflow:hidden!important}</style>
 
-<script>window.TG_EXACT_BUILD_VERSION="2026-12-16.4";</script>
+<script>window.TG_EXACT_BUILD_VERSION="2026-12-16.5";</script>
   <script type="module" crossorigin src="/tg-index-webapp/assets/exact-DSytui7y.js"></script>
 </head>
 
@@ -1710,17 +1710,48 @@
       <section class="chart-card chart-card-clickable" onclick="openZoomChart('freight')"><div class="chart-header"><div><h2>해상운임 지수</h2><p>BDI / SCFI · 탭하면 확대</p></div></div><canvas id="freightChart"></canvas></section>
       <section class="chart-card chart-card-clickable" onclick="openZoomChart('bigtechCapex')"><div class="chart-header"><div><h2>빅테크 CAPEX YoY</h2><p>AMZN / GOOGL / META / MSFT / ORCL, 기업별 발표 완료 분기 · 단위: % · 탭하면 확대</p></div></div><canvas id="bigtechCapexChart"></canvas></section>
       <section class="chart-card chart-card-clickable" onclick="openZoomChart('bigtechCapexTotal')"><div class="chart-header"><div><h2>빅테크 CAPEX 합산</h2><p>5개사 집계 완료 분기의 기업별 CAPEX 누적 막대 + 합산 CAPEX YoY · 탭하면 확대</p></div></div><canvas id="bigtechCapexTotalChart"></canvas></section>
-<!-- ai-health-start --><section id="aih" aria-label="AI 투자 건전성">
+<!-- ai-health-start --><section class="chart-card" id="aih" aria-label="AI 투자 건전성">
 <style>
-#aih{color:#eef4ff;background:#101a29;border:1px solid #293d54;border-radius:18px;padding:18px;margin:16px 0;font:14px/1.6 -apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere;text-align:left}
-#aih *{box-sizing:border-box}#aih h2{font-size:21px;color:inherit;margin:3px 0}#aih small,#aih p{font-size:13px;color:#afc1d9;margin:4px 0 10px}#aih a,#aih .hi{color:#67e8d2}#aih .lo{color:#ffbe85}#aih .ahrow{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:space-between}#aih nav{display:flex;gap:4px;flex-wrap:wrap;margin:12px 0;position:static;background:none;height:auto;padding:0}
-#aih button,#aih select{appearance:auto;margin:0;padding:7px 10px;min-height:40px;width:auto;border:1px solid #344960;border-radius:10px;background:#152437;color:inherit;font:inherit;cursor:pointer}#aih select{font-size:16px;max-width:100%}#aih button[aria-pressed=true]{background:#134844;color:#a1fff0;border-color:#36968c}
-#aih .ahgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:8px;margin:12px 0}#aih article{background:#182638;border-radius:12px;padding:12px;min-width:0}#aih strong{display:block;font-size:21px;line-height:1.5}#aih details{border-top:1px solid #324257;padding:9px 0}#aih summary{cursor:pointer;font-weight:650}#aih table{width:100%;table-layout:auto;border-collapse:collapse;color:inherit;font:inherit;font-size:13px;margin:10px 0}#aih th,#aih td{text-align:right;padding:7px 3px;background:none;border-bottom:1px solid #2b3c51;white-space:nowrap}#aih th:first-child,#aih td:first-child{text-align:left}#aih .ahbars{display:flex;gap:6px;align-items:flex-end;margin:14px 0}#aih .ahbars div{flex:1;text-align:center;font-size:12px}#aih i{display:block;background:#4bcabb;border-radius:4px 4px 0 0;margin:4px auto;width:78%}#aih .ahbars .low i{background:#e8ac76}
-@media(max-width:540px){#aih{padding:12px}#aih nav button{flex:1;padding:5px;font-size:13px}#aih table{font-size:12px}#aih .ahbars div{font-size:11px}#aih .ahbars{gap:2px}}
-#aih .ahdiag{border-left:3px solid #67e8d2;margin:12px 0;background:#142d36}#aih .ahdiag.watch{border-color:#ffbe85;background:#282932}#aih .ahdiag p{margin:5px 0;color:#d4dfed}#aih .ahdiag b{font-size:16px}
+#aih{--ah-line:var(--tg-v2-line,#7e9dc13d);--ah-blue:var(--tg-v2-blue,#73b7ff);--ah-gold:var(--tg-v2-yellow,#ffe082);--ah-muted:var(--tg-v2-muted,#a7b6c9);--ah-panel:var(--tg-v2-panel-raised,#121e2e);font-family:inherit;font-size:15px;line-height:1.55;color:var(--tg-v2-text,#f2f6fb);word-break:keep-all;overflow-wrap:anywhere;text-align:left;font-variant-numeric:tabular-nums}
+#aih *{box-sizing:border-box}
+#aih .chart-header{flex-wrap:wrap;gap:8px}
+#aih .chart-header>div{flex:1 1 320px}
+#aih small,#aih p{font-size:14px;color:var(--ah-muted);margin:5px 0 10px;line-height:1.55}
+#aih #ahdate{font-size:13px;margin:0;color:var(--ah-muted);font-weight:650}
+#aih a,#aih .hi{color:var(--ah-blue)}
+#aih .lo{color:var(--ah-gold)}
+#aih .ahrow,#aih nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#aih nav{margin:14px 0;position:static;height:auto;padding:5px;background:#0a121d;border:1px solid var(--ah-line);border-radius:16px}
+#aih button,#aih select,#aih input{font:inherit;color:inherit;min-height:42px;width:auto;max-width:100%;margin:0;padding:7px 12px;border:1px solid var(--ah-line);border-radius:11px;background:var(--tg-v2-control,#142131);cursor:pointer}
+#aih button{flex:1;color:#c9d4e2;font-weight:750;background:linear-gradient(#162334,#111b29);box-shadow:inset 0 1px #ffffff0b}
+#aih button:hover,#aih select:hover{border-color:var(--tg-v2-line-bright,#7dd3fc6b)}
+#aih button[aria-pressed=true]{color:white;background:linear-gradient(#2868b6,#1b4f91);border-color:#7dd3fc94;box-shadow:0 7px 18px #164e9142,inset 0 1px #ffffff2e}
+#aih :focus-visible{outline:2px solid var(--ah-blue);outline-offset:2px}
+#aih input,#aih select{font-size:16px!important;color-scheme:dark}
+#aih input{display:block;width:100%;margin-top:6px;cursor:text}
+#aih .ahgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:10px;margin:14px 0}
+#aih article{border:1px solid var(--ah-line);background:linear-gradient(#121d2dfa,#0a111cfa);border-radius:16px;padding:15px;min-width:0;box-shadow:inset 0 1px #ffffff0a}
+#aih strong{display:block;font-size:clamp(23px,3vw,28px);letter-spacing:-.035em;font-weight:850;line-height:1.4;margin:4px 0}
+#aih details{border-top:1px solid var(--ah-line);padding:12px 0}
+#aih summary{cursor:pointer;font-weight:750}
+#aih summary::marker{color:var(--ah-blue)}
+#aih table{width:100%;table-layout:auto;border-collapse:collapse;color:inherit;font:inherit;font-size:14px;margin:12px 0 18px}
+#aih th,#aih td{text-align:right;padding:10px 5px;background:none;border-bottom:1px solid var(--ah-line);white-space:nowrap}
+#aih th{background:var(--ah-panel);color:#cbd5e1}
+#aih th:first-child,#aih td:first-child{text-align:left}
+#aih .ahbars{display:flex;gap:6px;align-items:flex-end;margin:16px 0}
+#aih .ahbars div{flex:1;text-align:center;font-size:13px;color:#cbd5e1;min-width:0}
+#aih i{display:block;background:var(--ah-blue);border-radius:5px 5px 0 0;margin:6px auto;width:68%;max-width:72px}
+#aih .ahbars .low i{background:var(--ah-gold)}
+#aih .ahdiag{margin:14px 0;background:var(--ah-panel)}
+#aih .ahdiag b{font-size:17px;color:var(--ah-blue)}
+#aih .ahdiag.watch b{color:var(--ah-gold)}
+#aih .ahdiag p{margin:6px 0;color:inherit;font-size:15px}
+@media(max-width:540px){#aih nav{gap:4px;padding:4px}#aih nav button{padding:5px 2px;font-size:14px}#aih select{padding:6px 4px;flex:auto}#aih table{font-size:13px}#aih th,#aih td{padding:9px 2px}#aih .ahbars div{font-size:11px}#aih .ahbars{gap:2px}#aih article{padding:12px}}
 </style>
-<div class="ahrow"><h2>AI 투자 건전성</h2><small id="ahdate"></small></div>
+<div class="chart-header"><div><h2>AI 투자 건전성</h2>
 <p>설비투자를 자체 현금으로 충당하고 있는지, 차입 부담이 실제 발주에 영향을 주는지 확인합니다.</p>
+</div><small id="ahdate"></small></div>
 <nav aria-label="건전성 지표"><button type="button">현금흐름</button><button type="button">조달·금리</button><button type="button">분기 점검</button></nav>
 <div id="ahcontent" aria-live="polite"></div>
 <details><summary>가동 이행률과 매출 성장 비교 · 직접 계산</summary>
@@ -1854,7 +1885,7 @@ out.onchange=e=>{const id=e.target.id;if(id==='ahfirm'){ticker=e.target.value;q=
 box.querySelector('#ahdate').textContent=db.asof+' 수집 · 내장 자료';
 function init(){
  const form=box.querySelector('#ahinputs');
- form.innerHTML=['기한 내 가동 예정 MW','실제 기한 내 가동 MW','가동 여부 미확인 MW','클라우드 매출 YoY (%)','동일 분기 CAPEX YoY (%)'].map(x=>'<label>'+x+'<input type="number" step="any" style="display:block;width:100%;background:#142234;color:white;font-size:16px;padding:8px;border:1px solid #405578;border-radius:8px"></label>').join('');
+ form.innerHTML=['기한 내 가동 예정 MW','실제 기한 내 가동 MW','가동 여부 미확인 MW','클라우드 매출 YoY (%)','동일 분기 CAPEX YoY (%)'].map(x=>'<label>'+x+'<input type="number" step="any"></label>').join('');
  form.oninput=()=>{
  const [a,b,c,x,y]=Array.from(form.querySelectorAll('input'),el=>el.valueAsNumber);
  const mw=[a,b,c].every(Number.isFinite)?(a>0&&b>=0&&c>=0&&b+c<=a?'가동 이행률 '+pct(100*b/a)+' ~ '+pct(100*(b+c)/a):'계획 MW와 가동·미확인 물량 합계를 확인하세요.'):'가동 정보 세 칸 입력 필요';
@@ -3254,7 +3285,7 @@ if(box.closest('#page-economic')&&typeof IntersectionObserver!=='undefined'){
     const domHtmlCache_ = typeof WeakMap !== 'undefined' ? new WeakMap() : null;
     const chartRenderKeys_ = {};
     const EXPECTED_DASHBOARD_SCHEMA_VERSION = '2026-07-20.1';
-    const LOADED_APP_BUILD_VERSION = "2026-12-16.4";
+    const LOADED_APP_BUILD_VERSION = "2026-12-16.5";
     const APP_DEPLOYMENT_URL = window.location.href;
     const APP_UPDATE_CHECK_INTERVAL_MS = 60 * 1000;
     let latestAppBuildVersion_ = LOADED_APP_BUILD_VERSION;
