@@ -1927,7 +1927,7 @@ if(box.closest('#page-economic')&&typeof IntersectionObserver!=='undefined'){
         <button class="range-btn commodity" data-range="3650" onclick="setCommodityRange(3650)">10년</button>
         <button class="range-btn commodity" data-range="all" onclick="setCommodityRange('all')">전체</button>
       </section>
-      <section class="chart-card chart-card-clickable" onclick="openZoomChart('lithiumPrice')"><div class="chart-header"><div><h2>리튬 가격 추이</h2><p id="tgLithiumBasis">기존 CIF China · USD/kg · 20D MA / 60D MA</p><p id="tgLithiumAccessState" role="status"></p></div><button type="button" class="range-btn" id="tgLithiumUnlock" hidden>Google로 최신 가격 보기</button></div><canvas id="lithiumPriceChart"></canvas></section>
+      <section class="chart-card chart-card-clickable" onclick="openZoomChart('lithiumPrice')"><div class="chart-header"><div><h2>리튬 가격 추이</h2><p id="tgLithiumBasis">기존 CIF China · USD/kg · 20D MA / 60D MA</p><p id="tgLithiumAccessState" role="status"></p></div></div><canvas id="lithiumPriceChart"></canvas></section>
       <section class="chart-card chart-card-clickable" onclick="openZoomChart('lithiumYoy')"><div class="chart-header"><div><h2>리튬 가격 YoY</h2><p>전년 대비 상승률, 단위: % · 탭하면 확대</p></div></div><canvas id="lithiumYoyChart"></canvas></section>
 
       <section class="chart-card chart-card-clickable" onclick="openZoomChart('goldPrice')"><div class="chart-header"><div><h2>금 가격 추이</h2><p>금 가격 / 20D MA / 60D MA · 탭하면 확대</p></div></div><canvas id="goldPriceChart"></canvas></section>
@@ -14032,7 +14032,6 @@ document.addEventListener('click',function(event){
   return {open};
 })();
 </script>
-<style>#tgLithiumUnlock[hidden]{display:none!important}</style>
 <script type="module" src="./lithium-inline.mjs"></script>
 </body>
 </html>

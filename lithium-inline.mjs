@@ -1,8 +1,7 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js';
-import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged,
+import { getAuth, onAuthStateChanged,
   setPersistence, browserSessionPersistence } from 'https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js';
 
-const button=document.getElementById('tgLithiumUnlock');
 const note=document.getElementById('tgLithiumAccessState');
 const projectId='tg-index-webapp-mohano-260914';
 const app=initializeApp({
@@ -38,11 +37,10 @@ let lastAttempt=0;
 async function load(user){
   const current=++version;
   if(!user){
-    report(null);button.hidden=false;button.disabled=false;raise('Google 로그인 후 최신 가격이 이 차트에 표시됩니다.');
+    report(null);raise('');
     return;
   }
   lastAttempt=Date.now();
-  button.disabled=true;
   try{
     const token=await user.getIdToken();
     const response=await fetch(url,{headers:{Authorization:'Bearer '+token},cache:'no-store',referrerPolicy:'no-referrer'});
@@ -52,19 +50,12 @@ async function load(user){
     if(current!==version)return;
     const payload=decodeFields(json.fields||{});
     if(!validate(payload))throw new Error('새 리튬 지표의 데이터 검증에 실패했습니다.');
-    report(payload);raise('');button.hidden=true;
+    report(payload);raise('');
   }catch(e){
     if(current!==version)return;
-    report(null);button.hidden=false;raise(e.message+' 기존 CIF China 차트를 표시합니다.');
-  }finally{ if(current===version)button.disabled=false; }
+    report(null);raise('');
+  }
 }
-button.addEventListener('click',async (e)=>{
-  e.stopPropagation();
-  button.disabled=true;
-  try{await signInWithPopup(auth,new GoogleAuthProvider());}
-  catch(e){raise(e.code==='auth/popup-blocked'?'팝업을 허용한 뒤 다시 시도하세요.':'Google 로그인에 실패했습니다. 다시 시도하세요.');}
-  finally{button.disabled=false;}
-});
 try{await setPersistence(auth,browserSessionPersistence);}catch{}
 onAuthStateChanged(auth,load);
 window.addEventListener('focus',()=>{if(auth.currentUser&&Date.now()-lastAttempt>300000)load(auth.currentUser);});
