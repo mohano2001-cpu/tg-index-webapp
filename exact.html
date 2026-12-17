@@ -1927,9 +1927,16 @@ if(box.closest('#page-economic')&&typeof IntersectionObserver!=='undefined'){
         <button class="range-btn commodity" data-range="3650" onclick="setCommodityRange(3650)">10년</button>
         <button class="range-btn commodity" data-range="all" onclick="setCommodityRange('all')">전체</button>
       </section>
+      <section class="chart-card tg-gfex-lithium" aria-labelledby="tg-gfex-lithium-title">
+  <div class="chart-header"><div><h2 id="tg-gfex-lithium-title">탄산리튬 선물 가격</h2><p>광저우상품거래소(GFEX) · USD/톤 · 기존 CIF China 현물가와 다른 지표</p></div></div>
+  <iframe src="https://metalcharts.org/embed/chart/lc" width="600" height="490" title="탄산리튬 선물 가격 차트 · MetalCharts" loading="lazy" referrerpolicy="no-referrer" style="display:block;width:100%;border:0;border-radius:8px;"></iframe>
+  <p style="margin:8px 0 0;font-size:.82rem;text-align:center;">탄산리튬 가격 차트 제공: <a href="https://metalcharts.org/lithium-price" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">MetalCharts</a></p>
+</section>
+      <details class="tg-cif-lithium-archive" style="margin:8px 0 16px;"><summary style="padding:8px;cursor:pointer;font-size:.9rem;">기존 CIF China 현물가 기록 · 2026-10-29까지</summary>
       <section class="chart-card chart-card-clickable" onclick="openZoomChart('lithiumPrice')"><div class="chart-header"><div><h2>리튬 가격 추이</h2><p id="tgLithiumBasis">기존 CIF China · USD/kg · 20D MA / 60D MA</p><p id="tgLithiumAccessState" role="status"></p></div></div><canvas id="lithiumPriceChart"></canvas></section>
       <section class="chart-card chart-card-clickable" onclick="openZoomChart('lithiumYoy')"><div class="chart-header"><div><h2>리튬 가격 YoY</h2><p>전년 대비 상승률, 단위: % · 탭하면 확대</p></div></div><canvas id="lithiumYoyChart"></canvas></section>
 
+      </details>
       <section class="chart-card chart-card-clickable" onclick="openZoomChart('goldPrice')"><div class="chart-header"><div><h2>금 가격 추이</h2><p>금 가격 / 20D MA / 60D MA · 탭하면 확대</p></div></div><canvas id="goldPriceChart"></canvas></section>
       <section class="chart-card chart-card-clickable" onclick="openZoomChart('goldYoy')"><div class="chart-header"><div><h2>금 가격 YoY</h2><p>전년 대비 상승률, 단위: % · 탭하면 확대</p></div></div><canvas id="goldYoyChart"></canvas></section>
 
@@ -14032,6 +14039,5 @@ document.addEventListener('click',function(event){
   return {open};
 })();
 </script>
-<script type="module" src="./lithium-inline.mjs"></script>
 </body>
 </html>
