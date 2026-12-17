@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TG INDEX | 탄산리튬 99.5% 중국 내 인도</title>
+<style>
+:root{color-scheme:light dark;font:16px system-ui,sans-serif}body{max-width:1000px;margin:auto;padding:24px 16px}
+a{color:inherit}button,select{font:inherit;padding:.55em .7em;margin:.25em;border:1px solid #8c8c8c;border-radius:6px}
+h1{font-size:clamp(1.45rem,4vw,2rem);margin-bottom:6px}p{margin:7px 0 12px}small{font-size:.85rem}
+.controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}
+.stats div,.panel{border:1px solid #8c8c8c55;border-radius:9px;padding:12px;margin:8px 0}dd{margin:.45em 0 0;font-weight:650}
+.chart{position:relative;height:clamp(230px,40vw,350px)}[hidden]{display:none!important}h2{font-size:1.07rem;margin:0 0 12px}
+</style>
+<header><a href="./exact.html">← TG INDEX</a><h1>탄산리튬 99.5% · 중국 내 인도</h1>
+<p>KOMIS · AsianMetal / 달러(USD)·톤. 기존 CIF China 리튬과는 별개 지표입니다.</p></header>
+<div class="controls"><button id="login" disabled>Google로 로그인</button><button id="logout" hidden>로그아웃</button></div>
+<p id="state" role="status" aria-live="polite">로그인 기능을 확인하는 중입니다.</p>
+<main id="view" hidden>
+  <p id="reported"></p>
+  <dl class="stats" id="stats"></dl>
+  <label>기간 <select id="range"><option value="1">1년</option><option value="3">3년</option><option value="5">5년</option><option value="all">전체</option></select></label>
+  <section class="panel"><h2>탄산리튬 가격과 이동평균 (USD/톤)</h2><div class="chart"><canvas id="price" aria-label="날짜별 탄산리튬 가격과 이동평균" role="img"></canvas></div></section>
+  <section class="panel"><h2>전년 대비 (%)</h2><div class="chart"><canvas id="yoy" aria-label="날짜별 탄산리튬 전년 대비" role="img"></canvas></div></section>
+</main>
+<script src="./vendor/chart.umd.js"></script>
+<script type="module" src="./lithium-private.mjs"></script>
+</html>
