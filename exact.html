@@ -1927,8 +1927,7 @@ if(box.closest('#page-economic')&&typeof IntersectionObserver!=='undefined'){
         <button class="range-btn commodity" data-range="3650" onclick="setCommodityRange(3650)">10년</button>
         <button class="range-btn commodity" data-range="all" onclick="setCommodityRange('all')">전체</button>
       </section>
-      <p><a href="./lithium-private.html">탄산리튬 99.5% 중국 내 인도 (소유자 전용) →</a></p>
-      <section class="chart-card chart-card-clickable" onclick="openZoomChart('lithiumPrice')"><div class="chart-header"><div><h2>리튬 가격 추이</h2><p>리튬 가격 / 20D MA / 60D MA · 탭하면 확대</p></div></div><canvas id="lithiumPriceChart"></canvas></section>
+      <section class="chart-card chart-card-clickable" onclick="openZoomChart('lithiumPrice')"><div class="chart-header"><div><h2>리튬 가격 추이</h2><p id="tgLithiumBasis">기존 CIF China · USD/kg · 20D MA / 60D MA</p><p id="tgLithiumAccessState" role="status"></p></div><button type="button" class="range-btn" id="tgLithiumUnlock" hidden>Google로 최신 가격 보기</button></div><canvas id="lithiumPriceChart"></canvas></section>
       <section class="chart-card chart-card-clickable" onclick="openZoomChart('lithiumYoy')"><div class="chart-header"><div><h2>리튬 가격 YoY</h2><p>전년 대비 상승률, 단위: % · 탭하면 확대</p></div></div><canvas id="lithiumYoyChart"></canvas></section>
 
       <section class="chart-card chart-card-clickable" onclick="openZoomChart('goldPrice')"><div class="chart-header"><div><h2>금 가격 추이</h2><p>금 가격 / 20D MA / 60D MA · 탭하면 확대</p></div></div><canvas id="goldPriceChart"></canvas></section>
@@ -3195,6 +3194,9 @@ if(box.closest('#page-economic')&&typeof IntersectionObserver!=='undefined'){
     let copperPriceChart = null;
     let copperYoyChart = null;
     let fullLithiumData = [];
+    let privateLithiumSnapshot = null;
+    let publicLithiumRows = [];
+    let publicCommodityLatest = {};
     let fullGoldData = [];
     let fullCopperData = [];
     let commodityRange = 365;
@@ -7770,10 +7772,12 @@ if(box.closest('#page-economic')&&typeof IntersectionObserver!=='undefined'){
           noteSchemaMismatch_(result, 'commodity');
           endDataLoad_('commodity');
           setLoading(false);
-          fullLithiumData = result.lithiumData || [];
+          publicLithiumRows = result.lithiumData || [];
+          publicCommodityLatest = result.latest || {};
+          fullLithiumData = privateLithiumSnapshot ? privateLithiumSnapshot.data : publicLithiumRows;
           fullGoldData = result.goldData || [];
           fullCopperData = result.copperData || [];
-          renderCommodityCards(result.latest || {});
+          renderCommodityCards(publicCommodityLatest);
           refreshChartUpdateDates();
           renderChartsWhenActive_('commodity', renderCommodityCharts);
           setPageUpdatedAt_('commodity', result.updatedAt);
@@ -9051,11 +9055,38 @@ if(box.closest('#page-economic')&&typeof IntersectionObserver!=='undefined'){
     }
 
 
+    function lithiumPriceLabel_() {
+      return privateLithiumSnapshot ? '탄산리튬 (USD/톤)' : 'Lithium Price (USD/kg)';
+    }
+
+    function renderLithiumCards_(latest) {
+      const p = privateLithiumSnapshot && privateLithiumSnapshot.latest;
+      const unit = p ? ' USD/톤' : ' USD/kg';
+      setRateCard('lithiumPrice', p ? p.price : latest.lithiumPrice, unit, 2);
+      setRateCard('lithiumMa20', p ? p.ma20 : latest.lithiumMa20, unit, 2);
+      setRateCard('lithiumMa60', p ? p.ma60 : latest.lithiumMa60, unit, 2);
+      setRateCard('lithiumYoy', p ? p.yoy : latest.lithiumYoy, '%', 1);
+    }
+
+    window.addEventListener('tg-lithium-verified-snapshot', function(event) {
+      const next = event.detail || null;
+      if (!next && !privateLithiumSnapshot) return;
+      privateLithiumSnapshot = next;
+      fullLithiumData = next ? next.data : publicLithiumRows;
+      const basis = document.getElementById('tgLithiumBasis');
+      if (basis) basis.textContent = next
+        ? '탄산리튬 99.5% 중국 내 인도 · USD/톤 · KOMIS'
+        : '기존 CIF China · USD/kg · 20D MA / 60D MA';
+      renderLithiumCards_(publicCommodityLatest);
+      refreshChartUpdateDates();
+      renderChartsWhenActive_('commodity', function() {
+        renderLithiumPriceChart(filterByRange(fullLithiumData, commodityRange));
+        renderLithiumYoyChart(filterByRange(fullLithiumData, commodityRange));
+      });
+    });
+
     function renderCommodityCards(latest) {
-      setRateCard('lithiumPrice', latest.lithiumPrice, '', 2);
-      setRateCard('lithiumMa20', latest.lithiumMa20, '', 2);
-      setRateCard('lithiumMa60', latest.lithiumMa60, '', 2);
-      setRateCard('lithiumYoy', latest.lithiumYoy, '%', 1);
+      renderLithiumCards_(latest);
 
       setRateCard('goldPrice', latest.goldPrice, '', 2);
       setRateCard('goldMa20', latest.goldMa20, '', 2);
@@ -9095,7 +9126,7 @@ if(box.closest('#page-economic')&&typeof IntersectionObserver!=='undefined'){
 
       lithiumPriceChart = new Chart(ctx, {
         type: 'line',
-        data: { labels: data.map(row => row.date), datasets: getCommodityPriceDatasets(data, 'Lithium Price') },
+        data: { labels: data.map(row => row.date), datasets: getCommodityPriceDatasets(data, lithiumPriceLabel_()) },
         options: getSingleAxisOptions({ yTickCallback: value => Number(value).toFixed(0) })
       });
     }
@@ -9110,7 +9141,7 @@ if(box.closest('#page-economic')&&typeof IntersectionObserver!=='undefined'){
 
       lithiumYoyChart = new Chart(ctx, {
         type: 'line',
-        data: { labels: data.map(row => row.date), datasets: getCommodityYoyDatasets(data, 'Lithium YoY') },
+        data: { labels: data.map(row => row.date), datasets: getCommodityYoyDatasets(data, 'Lithium YoY', !!privateLithiumSnapshot) },
         options: getSingleAxisOptions({ yTickCallback: value => Number(value).toFixed(0) + '%' })
       });
     }
@@ -9194,8 +9225,8 @@ if(box.closest('#page-economic')&&typeof IntersectionObserver!=='undefined'){
       });
     }
 
-    function getCommodityYoyDatasets(data, yoyLabel) {
-      data = normalizeCommodityYoyRows_(data, yoyLabel);
+    function getCommodityYoyDatasets(data, yoyLabel, verifiedPercent) {
+      data = verifiedPercent ? chartRows_(data) : normalizeCommodityYoyRows_(data, yoyLabel);
       return [
         { label: yoyLabel, data: data.map(row => row.yoy), borderColor: '#60a5fa', backgroundColor: 'rgba(96,165,250,0.18)', borderWidth: 2.4, pointRadius: 0, tension: 0.18, fill: true, spanGaps: true }
       ];
@@ -12180,8 +12211,8 @@ if(box.closest('#page-economic')&&typeof IntersectionObserver!=='undefined'){
         hySpread: { title: '미국 하이일드 스프레드', data: fullHySpreadData, type: 'line', datasets: getHySpreadDatasets, options: () => getZoomSingleAxisOptions({ yTickCallback: value => Number(value).toFixed(2) + '%' }) },
         bigtechCapex: { title: '빅테크 CAPEX YoY', data: fullBigtechCapexData, type: 'bar', labelsKey: 'quarter', datasets: getBigtechCapexDatasets, options: () => getZoomSingleAxisOptions({ yTickCallback: value => Number(value).toFixed(0) + '%' }) },
         bigtechCapexTotal: { title: '빅테크 CAPEX 합산', data: fullBigtechCompleteCapexData, type: 'bar', labelsKey: 'quarter', datasets: getBigtechCapexTotalDatasets, options: () => getZoomDualAxisOptions('십억달러', '%') },
-        lithiumPrice: { title: '리튬 가격 추이', data: fullLithiumData, type: 'line', datasets: data => getCommodityPriceDatasets(data, 'Lithium Price'), options: () => getZoomSingleAxisOptions({ yTickCallback: value => Number(value).toFixed(0) }) },
-        lithiumYoy: { title: '리튬 가격 YoY', data: fullLithiumData, type: 'line', datasets: data => getCommodityYoyDatasets(data, 'Lithium YoY'), options: () => getZoomSingleAxisOptions({ yTickCallback: value => Number(value).toFixed(0) + '%' }) },
+        lithiumPrice: { title: privateLithiumSnapshot ? '탄산리튬 중국 내 인도 (USD/톤)' : '리튬 가격 추이 (USD/kg)', data: fullLithiumData, type: 'line', datasets: data => getCommodityPriceDatasets(data, lithiumPriceLabel_()), options: () => getZoomSingleAxisOptions({ yTickCallback: value => Number(value).toFixed(0) }) },
+        lithiumYoy: { title: '리튬 가격 YoY', data: fullLithiumData, type: 'line', datasets: data => getCommodityYoyDatasets(data, 'Lithium YoY', !!privateLithiumSnapshot), options: () => getZoomSingleAxisOptions({ yTickCallback: value => Number(value).toFixed(0) + '%' }) },
         goldPrice: { title: '금 가격 추이', data: fullGoldData, type: 'line', datasets: data => getCommodityPriceDatasets(data, 'Gold Price'), options: () => getZoomSingleAxisOptions({ yTickCallback: value => Number(value).toFixed(0) }) },
         goldYoy: { title: '금 가격 YoY', data: fullGoldData, type: 'line', datasets: data => getCommodityYoyDatasets(data, 'Gold YoY'), options: () => getZoomSingleAxisOptions({ yTickCallback: value => Number(value).toFixed(0) + '%' }) },
         copperPrice: { title: '구리 가격 추이', data: fullCopperData, type: 'line', datasets: data => getCommodityPriceDatasets(data, 'Copper Price'), options: () => getZoomSingleAxisOptions({ yTickCallback: value => Number(value).toFixed(0) }) },
@@ -14001,5 +14032,7 @@ document.addEventListener('click',function(event){
   return {open};
 })();
 </script>
+<style>#tgLithiumUnlock[hidden]{display:none!important}</style>
+<script type="module" src="./lithium-inline.mjs"></script>
 </body>
 </html>
