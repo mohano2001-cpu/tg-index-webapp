@@ -1562,7 +1562,7 @@
 
 <style id="tg-export-status-cards-v4">#page-exportStats .export-status-card{--export-tone:#73b7ff;--export-tone-rgb:115, 183, 255;border-top-color:rgba(var(--export-tone-rgb), .52)!important;background:linear-gradient(180deg, rgba(var(--export-tone-rgb), .075) 0, rgba(var(--export-tone-rgb), .018) 58px, transparent 112px), linear-gradient(180deg, #121e2e, #0b1421)!important;min-width:0!important;position:relative!important;box-shadow:0 12px 24px #0000002e,inset 0 1px #ffffff0e!important}#page-exportStats .export-status-card:before{content:"";z-index:2;background:linear-gradient(90deg, transparent, var(--export-tone) 18%, var(--export-tone) 82%, transparent);height:2px;box-shadow:0 0 12px rgba(var(--export-tone-rgb), .38);pointer-events:none;border-radius:0 0 999px 999px;position:absolute;top:0;left:12px;right:12px}#page-exportStats .tone-base{--export-tone:#9d8cff;--export-tone-rgb:157,140,255}#page-exportStats .tone-accelerating{--export-tone:#36d7b7;--export-tone-rgb:54,215,183}#page-exportStats .tone-weak{--export-tone:#ff6681;--export-tone-rgb:255,102,129}#page-exportStats .tone-slowing{--export-tone:#f7bd45;--export-tone-rgb:247,189,69}#page-exportStats .tone-recovering{--export-tone:#61adff;--export-tone-rgb:97,173,255}#page-exportStats .export-status-title{color:#eef5fc!important;min-width:0!important;text-shadow:none!important}#page-exportStats .export-status-title>span{text-overflow:ellipsis!important;white-space:nowrap!important;min-width:0!important;overflow:hidden!important}#page-exportStats .export-status-title>em{border-color:rgba(var(--export-tone-rgb), .28)!important;background:rgba(var(--export-tone-rgb), .12)!important;color:var(--export-tone)!important;flex:none!important;box-shadow:inset 0 1px #ffffff0e!important}#page-exportStats .export-status-chip-list{min-width:0!important;overflow-x:hidden!important}#page-exportStats .export-status-chip{box-sizing:border-box!important;background:linear-gradient(#182537f5,#101a29f5)!important;border-color:#7e9dc12e!important;align-items:center!important;min-width:0!important;max-width:100%!important;height:auto!important;min-height:44px!important;overflow:hidden!important}#page-exportStats .export-status-chip:hover,#page-exportStats .export-status-chip:focus-visible{border-color:rgba(var(--export-tone-rgb), .5)!important;background:linear-gradient(180deg, rgba(var(--export-tone-rgb), .12), #101a29f5)!important}#page-exportStats .export-status-chip.active{border-color:rgba(var(--export-tone-rgb), .68)!important;box-shadow:0 0 0 2px rgba(var(--export-tone-rgb), .1), inset 0 1px 0 #ffffff0e!important}#page-exportStats .export-status-item{flex:1 1 0!important;min-width:0!important;max-width:100%!important;overflow:hidden!important}#page-exportStats .export-status-item>strong,#page-exportStats .export-status-company{box-sizing:border-box!important;text-overflow:ellipsis!important;white-space:nowrap!important;width:100%!important;min-width:0!important;max-width:100%!important;display:block!important;overflow:hidden!important}#page-exportStats .export-status-item>strong{color:#f4f8fc!important;font-size:12px!important;line-height:1.2!important}#page-exportStats .export-status-company{color:#91a4ba!important;font-size:9px!important;line-height:1.2!important}#page-exportStats .export-status-numbers{flex:none!important;min-width:0!important;max-width:42%!important;overflow:hidden!important}#page-exportStats .export-status-numbers>b,#page-exportStats .export-status-numbers>small{text-overflow:ellipsis!important;white-space:nowrap!important;max-width:100%!important;display:block!important;overflow:hidden!important}</style>
 
-<script>window.TG_EXACT_BUILD_VERSION="2026-12-28.2";</script>
+<script>window.TG_EXACT_BUILD_VERSION="2026-12-28.3";</script>
   <script type="module" crossorigin src="/tg-index-webapp/assets/exact-DSytui7y.js"></script>
 </head>
 
@@ -4853,10 +4853,26 @@ if(box.closest('#page-economic')&&typeof IntersectionObserver!=='undefined'){
       return function(value) {
         const strike = format(value);
         if (!ratios.length) return strike;
-        const exact = optionPayoffIndex_(day, value);
-        const converted = exact || (ratio !== null && value > 0 ? '\u2248' + format(Math.round(value * ratio)) : '');
+        const exact = day.conversion.find(function(row) { return Math.abs(row.strike - value) < 0.000001; });
+        const converted = exact ? format(Math.round(exact.kospi))
+          : (ratio !== null && value > 0 ? '\u2248' + format(Math.round(value * ratio)) : '');
         return [strike, converted];
       };
+    }
+
+    function optionPayoffXAxis_(day, recent) {
+      const step = 25;
+      const center = Math.round(day.futuresPrice / step) * step;
+      let low = Math.max(step, center - 8 * step), high = center + 8 * step;
+      recent.forEach(function(row) {
+        row.points.forEach(function(point) {
+          low = Math.min(low, point.strike);
+          high = Math.max(high, point.strike);
+        });
+      });
+      const min = Math.floor(low / step) * step, max = Math.ceil(high / step) * step;
+      const format = optionPayoffAxisFormatter_(day);
+      return { type: 'linear', min: min, max: max, ticks: { stepSize: step, callback: format } };
     }
 
     const optionPayoffGuides_ = {
@@ -4877,6 +4893,19 @@ if(box.closest('#page-economic')&&typeof IntersectionObserver!=='undefined'){
           ctx.strokeStyle = '#facc15'; ctx.lineWidth = 1.5;
           ctx.beginPath(); ctx.moveTo(current, area.top); ctx.lineTo(current, area.bottom); ctx.stroke();
         }
+        ctx.restore();
+      },
+      afterDraw: function(chart) {
+        const label = chart.scales.x.getLabelItems()[0];
+        if (!label) return;
+        const ctx = chart.ctx, y = label.options.translation[1] + label.textOffset;
+        ctx.save();
+        ctx.font = label.font.string;
+        ctx.fillStyle = 'rgba(203,213,225,.8)';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('KOSPI200', 7, y);
+        if (Array.isArray(label.label)) ctx.fillText('KOSPI', 7, y + label.font.lineHeight);
         ctx.restore();
       },
       afterDatasetsDraw: function(chart) {
@@ -4906,13 +4935,13 @@ if(box.closest('#page-economic')&&typeof IntersectionObserver!=='undefined'){
       document.getElementById('optionPayoffTitle').textContent = date + ' 기준 만기손익';
       const recent = optionPayoffRecentDays_(optionPayoffData_.days, date);
       const colors = ['#ffd166', '#34d399', '#38bdf8', '#c084fc', '#ff245b'].slice(-recent.length);
-      function draw(id, series, palette, showConversion) {
+      function draw(id, series, palette) {
         const datasets = series.map(function(row, i) { return {
           label: row.date + ' (만기 ' + row.expiry.slice(5) + ')', data: row.points.map(function(point) { return { x: point.strike, y: point.payoff }; }),
           borderColor: palette[i], backgroundColor: palette[i], borderWidth: i === series.length - 1 ? 2.5 : 1.5,
           pointRadius: 0, pointHitRadius: 12, tension: 0, fill: false
         }; });
-        const options = { responsive: true, maintainAspectRatio: false, animation: false,
+        const options = { responsive: true, maintainAspectRatio: false, animation: false, layout: { padding: { left: 12 } },
           interaction: { mode: 'nearest', axis: 'x', intersect: false },
           plugins: { optionPayoffGuides: { currentPrice: day.futuresPrice }, tooltip: { callbacks: {
             title: function(items) {
@@ -4923,9 +4952,7 @@ if(box.closest('#page-economic')&&typeof IntersectionObserver!=='undefined'){
             },
             label: function(item) { return item.dataset.label + ': ' + item.parsed.y.toLocaleString('ko-KR', { maximumFractionDigits: 2 }) + '억 원'; }
           } } },
-          scales: { x: { type: 'linear', title: { display: true, text: showConversion ? 'KOSPI200 행사가 / KOSPI 환산 (\u2248 계산값)' : 'KOSPI200 행사가' }, ticks: {
-            callback: showConversion ? optionPayoffAxisFormatter_(day) : function(value) { return Number(value).toLocaleString('ko-KR', { maximumFractionDigits: 2 }); }
-          } },
+          scales: { x: optionPayoffXAxis_(day, recent),
             y: { suggestedMin: 0, suggestedMax: 0, title: { display: true, text: '만기손익 (억 원)' } } }
         };
         applyExportChartStyle_(options);
@@ -4936,7 +4963,7 @@ if(box.closest('#page-economic')&&typeof IntersectionObserver!=='undefined'){
           optionPayoffCharts_[id].update('none');
         } else optionPayoffCharts_[id] = new Chart(document.getElementById(id), { type: 'line', data: { datasets: datasets }, options: options, plugins: [optionPayoffGuides_] });
       }
-      draw('optionPayoffChart', [day], ['#ff245b'], day.conversion.length > 0);
+      draw('optionPayoffChart', [day], ['#ff245b']);
       draw('optionPayoffHistoryChart', recent, colors);
     }
 
